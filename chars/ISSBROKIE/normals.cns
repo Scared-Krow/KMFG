@@ -167,7 +167,7 @@ type = HitDef
 trigger1 = !MoveContact && !MoveReversed
 attr = S, NA
 animtype  = Medium
-damage = ceil(cond(40*Map(DamageScaling) < 4, 4, 40*Map(DamageScaling)))
+damage = ceil(cond(35*Map(DamageScaling) < 3, 3, 35*Map(DamageScaling)))
 guardflag = MA
 priority = 2
 pausetime = 10,10
@@ -179,9 +179,9 @@ ground.type = Low
 ground.slidetime = 10
 ground.hittime  = 18
 ground.velocity = -2.5-(Map(PushBack))
-air.velocity = -2,-1.5
+air.velocity = -2,-1.35
 airguard.velocity = -1.5,-1.5
-air.hittime = ceil(cond(25-Map(HitstunScaling) < 15, 15, 25-Map(HitstunScaling)))
+air.hittime = ceil(cond(24-Map(HitstunScaling) < 15, 15, 24-Map(HitstunScaling)))
 forcenofall = 1
 ground.cornerpush.veloff = -2-(Map(PushBack))
 fall.yvelocity = 0
@@ -281,7 +281,7 @@ type = HitDef
 trigger1 = !MoveContact && !MoveReversed
 attr = S, NA
 animtype  = Medium
-damage = ceil(cond(60*Map(DamageScaling) < 6, 6, 60*Map(DamageScaling)))
+damage = ceil(cond(55*Map(DamageScaling) < 5, 5, 55*Map(DamageScaling)))
 guardflag = MA
 priority = 3
 pausetime = 12,12
@@ -710,13 +710,18 @@ facep2 = 1
 type = PosAdd
 trigger1 = animelem = 1
 trigger2 = animelem = 2
-trigger3 = animelem = 4
-x = 2
+x = 1
 
 [State 0, PosAdd]
 type = PosAdd
 trigger1 = animelem = 3
-x = 8
+x = 4
+
+[State 0, PosAdd]
+type = PosAdd
+trigger1 = animelem = 4
+trigger2 = animelem = 5
+x = -1
 
 [State -2, PushBack]
 type = mapset
@@ -896,7 +901,7 @@ guardsound = 6,0
 ground.slidetime = 17
 ground.hittime  = 17
 ground.velocity = -1.6,-12.25
-air.velocity = -1.5,-8.75
+air.velocity = -1.75,-9.5
 air.hittime = 999
 guard.velocity = -7
 fall = 1
