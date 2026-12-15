@@ -348,6 +348,14 @@ trigger1 = 1
 value = SCA
 time = 1
 
+[State 0, StateTypeSet]
+type = StateTypeSet
+trigger1 = animelem = 3
+statetype = A       ;S,A,C,L
+movetype = I        ;I,A,H
+physics = N         ;A,C,S,N
+
+
 [State 1000, 7]
 type = destroyself
 trigger1 = animtime = 0
@@ -526,6 +534,13 @@ type = NotHitBy
 trigger1 = 1
 value = SCA
 time = 1
+
+[State 0, StateTypeSet]
+type = StateTypeSet
+trigger1 = animelem = 3
+statetype = A       ;S,A,C,L
+movetype = I        ;I,A,H
+physics = N         ;A,C,S,N
 
 [State 1000, 7]
 type = destroyself

@@ -40,6 +40,14 @@ map = "HitstunScaling"
 ignorehitpause = 1
 persistent = 0
 
+[State -2, Light Chain]
+type = mapadd
+trigger1 = movecontact
+value = 1
+map = "LightChain"
+ignorehitpause = 1
+persistent = 0
+
 [State 200, 1]
 type = HitDef
 trigger1 = !MoveContact && !MoveReversed
@@ -62,7 +70,7 @@ guard.velocity = -3
 airguard.velocity = -1.9,-.8     ;Guard velocity in air (def: (air.xvel*1.5, air.yvel/2))
 air.type = High                  ;Type: High, Low, Trip (def: same as ground.type)
 air.velocity = -1,-1.5        ;X-velocity at which opponent is pushed,
-air.hittime = ceil(cond(20-Map(HitstunScaling) < 8, 8, 20-Map(HitstunScaling)))
+air.hittime = ceil(cond(20-Map(HitstunScaling) < 4, 4, 20-Map(HitstunScaling)))
 forcenofall = 1
 fall.yvelocity = 0
 guard.ctrltime = 13
@@ -265,7 +273,7 @@ guardflag = MA
 priority = 3, Hit 
 pausetime = 12,12
 sparkno = 1
-sparkxy = -10,-65
+sparkxy = -10,-55
 hitsound   = 5,2
 guardsound = 6,0
 ground.type = High
@@ -276,7 +284,7 @@ air.hittime = ceil(cond(30-Map(HitstunScaling) < 16, 16, 30-Map(HitstunScaling))
 air.velocity = -1.75,-3.5
 guard.ctrltime = 13
 guard.hittime = 13
-air.fall = 1
+forcenofall = 1
 ground.cornerpush.veloff = -3-(Map(PushBack))
 fall.yvelocity = 0
 air.cornerpush.veloff = -3
@@ -738,6 +746,14 @@ map = "HitstunScaling"
 ignorehitpause = 1
 persistent = 0
 
+[State -2, Light Chain]
+type = mapadd
+trigger1 = movecontact
+value = 1
+map = "LightChain"
+ignorehitpause = 1
+persistent = 0
+
 [State 400, 1]
 type = PlaySnd
 trigger1 = Time = 1
@@ -764,7 +780,7 @@ ground.hittime  = 13
 ground.velocity = -3-(Map(PushBack))
 guard.velocity = -3
 air.velocity = -1,-1.35
-air.hittime = ceil(cond(22-Map(HitstunScaling) < 5, 5, 22-Map(HitstunScaling)))
+air.hittime = ceil(cond(22-Map(HitstunScaling) < 4, 4, 22-Map(HitstunScaling)))
 air.fall = 1
 guard.ctrltime = 12
 guard.hittime = 12
@@ -861,7 +877,7 @@ ground.velocity = -2-(Map(PushBack))
 air.velocity = -1.5,-3
 down.velocity = -5,0
 air.hittime = ceil(cond(25-Map(HitstunScaling) < 10, 10, 25-Map(HitstunScaling)))
-air.fall = 1
+forcenofall = 1
 guard.ctrltime = 14
 guard.hittime = 14
 fall.yvelocity = 0
@@ -967,7 +983,7 @@ hitflag = MAF
 guardflag = MA
 pausetime = 10,10
 sparkno = 0
-sparkxy = -10,-42
+sparkxy = -10,-76
 hitsound   = 5,3
 guardsound = 6,0
 ground.type = Low
@@ -1316,6 +1332,13 @@ map = "HitstunScaling"
 ignorehitpause = 1
 persistent = 0
 
+[State -2, Light Chain]
+type = mapadd
+trigger1 = movecontact
+value = 1
+map = "LightChain"
+ignorehitpause = 1
+persistent = 0
 
 [State 0, StateTypeSet]
 type = StateTypeSet
@@ -1349,7 +1372,7 @@ ground.slidetime = 5
 ground.hittime  = 15
 ground.velocity = -4-(Map(PushBack))
 air.velocity = -1,-1
-air.hittime = ceil(cond(15-Map(HitstunScaling) < 5, 5, 15-Map(HitstunScaling)))+cond(enemy,movetype=A,99,0)
+air.hittime = ceil(cond(15-Map(HitstunScaling) < 4, 4, 15-Map(HitstunScaling)))+cond(enemy,movetype=A,99,0)
 forcenofall = 1
 fall.yvelocity = 0
 guard.ctrltime = 10
@@ -1453,7 +1476,7 @@ ground.hittime  = 16
 ground.velocity = -4-(Map(PushBack))
 air.velocity = -2,-2
 air.hittime = ceil(cond(22-Map(HitstunScaling) < 14, 14, 22-Map(HitstunScaling)))+cond(enemy,movetype=A,99,0)
-air.fall = 1
+forcenofall = 1
 fall.yvelocity = 0
 guard.ctrltime = 14
 guard.hittime = 14
@@ -1470,6 +1493,11 @@ trigger1 = animelem = 4
 statetype = A     
 movetype = I        
 physics = A 
+
+[State 600, 3]
+type = CtrlSet
+trigger1 = Time = 21
+value = 1
 
 ;---------------------------------------------------------------------------
 ;j.C
@@ -1553,7 +1581,7 @@ air.velocity = -2,-2
 air.hittime = ceil(cond(25-Map(HitstunScaling) < 14, 14, 25-Map(HitstunScaling)))+cond(enemy,movetype=A,99,0)
 guard.ctrltime = 12
 guard.hittime = 12
-air.fall = 1
+forcenofall = 1
 fall.yvelocity = 0
 p2facing = 1
 ground.cornerpush.veloff = -4-(Map(PushBack))
@@ -1573,6 +1601,11 @@ trigger1 = animelem = 5
 statetype = A     
 movetype = I        
 physics = A 
+
+[State 600, 3]
+type = CtrlSet
+trigger1 = Time = 25
+value = 1
 ;---------------------------------------------------------------------------
 ;j.D
 [Statedef 640]
@@ -1708,7 +1741,10 @@ statetype = A
 movetype = I        
 physics = A 
 
-
+[State 600, 3]
+type = CtrlSet
+trigger1 = Time = 30
+value = 1
 ;---------------------------------------------------------------------------
 ;Grab Attempt
 [Statedef 800]

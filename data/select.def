@@ -214,7 +214,6 @@ blank
 blank
 blank
 blank
-
 ;-------------------------------------------------------------------------------
 [ExtraStages]
  ;Put extra stages here. They will be available in modes that allow selecting
@@ -284,9 +283,7 @@ blank
  ;
  ;Insert your stages below.
 
-
 stages/stage0-720.def
-
 ;-------------------------------------------------------------------------------
 [Options]
  ;Here you set the maximum number of matches to fight before the game ends in

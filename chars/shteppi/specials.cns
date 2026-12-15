@@ -850,11 +850,11 @@ removeongethit = 1
 
 [State 0, Helper]
 type = Helper
-triggerall = Map(RNG)=1111
+triggerall = Map(RNG)=[0,249]
 trigger1 = animelem = 3
 helpertype = Normal
 name = "Ball"
-ID = 1300
+ID = 1310
 stateno = 1302
 pos = 40,-55
 postype = P1
@@ -864,7 +864,7 @@ ownpal = 1
 
 [State 0, Helper]
 type = Helper
-triggerall = Map(RNG)=1111
+triggerall = Map(RNG)=[250,949]
 trigger1 = animelem = 3
 helpertype = Normal
 name = "20Hat"
@@ -878,7 +878,7 @@ ownpal = 1
 
 [State 0, Helper]
 type = Helper
-triggerall = Map(RNG)=[0,999]
+triggerall = Map(RNG)=[950,999]
 trigger1 = animelem = 3
 helpertype = Normal
 name = "Gun"
@@ -1283,7 +1283,7 @@ y = .25
 
 [State 0, ChangeState]
 type = ChangeState
-trigger1 = pos y >= -2
+trigger1 = pos y >= -3
 value = 1321
 
 ;---------------------------------------------------------------------------
@@ -1326,8 +1326,8 @@ trigger1 = 1
 value = 1
 [State 3001, blah]
 type = AngleSet
-trigger1 = time <= 1
-value = ((atan(Vel Y/Vel X) + (3*pi/2)) *(-130/Pi))
+trigger1 = time < 2
+value =  atan(p2dist y/ p2dist x) * (-180/Pi)
 ignorehitpause = 1
 [State 0, AngleAdd]
 type = AngleAdd

@@ -41,6 +41,14 @@ map = "HitstunScaling"
 ignorehitpause = 1
 persistent = 0
 
+[State -2, Light Chain]
+type = mapadd
+trigger1 = movecontact
+value = 1
+map = "LightChain"
+ignorehitpause = 1
+persistent = 0
+
 [State 200, 1]
 type = HitDef
 trigger1 = !MoveContact && !MoveReversed
@@ -63,7 +71,7 @@ guard.velocity = -2
 airguard.velocity = -1.9,-.8     ;Guard velocity in air (def: (air.xvel*1.5, air.yvel/2))
 air.type = High                  ;Type: High, Low, Trip (def: same as ground.type)
 air.velocity = -1,-1.34        ;X-velocity at which opponent is pushed,
-air.hittime = ceil(cond(20-Map(HitstunScaling) < 5, 5, 20-Map(HitstunScaling)))
+air.hittime = ceil(cond(20-Map(HitstunScaling) < 4, 4, 20-Map(HitstunScaling)))
 forcenofall = 1
 fall.yvelocity = 0
 guard.ctrltime = 10
@@ -933,6 +941,14 @@ map = "HitstunScaling"
 ignorehitpause = 1
 persistent = 0
 
+[State -2, Light Chain]
+type = mapadd
+trigger1 = movecontact
+value = 1
+map = "LightChain"
+ignorehitpause = 1
+persistent = 0
+
 [State 200, 2]
 type = PlaySnd
 trigger1 = Time = 1
@@ -959,7 +975,7 @@ ground.hittime  = 13
 ground.velocity = -2-(Map(PushBack))
 guard.velocity = -2
 air.velocity = -2,-1.25
-air.hittime = ceil(cond(22-Map(HitstunScaling) < 5, 5, 22-Map(HitstunScaling)))
+air.hittime = ceil(cond(22-Map(HitstunScaling) < 4, 4, 22-Map(HitstunScaling)))
 air.fall = 1
 guard.ctrltime = 13
 guard.hittime = 13
@@ -1580,6 +1596,14 @@ map = "HitstunScaling"
 ignorehitpause = 1
 persistent = 0
 
+[State -2, Light Chain]
+type = mapadd
+trigger1 = movecontact
+value = 1
+map = "LightChain"
+ignorehitpause = 1
+persistent = 0
+
 
 [State 0, StateTypeSet]
 type = StateTypeSet
@@ -1613,7 +1637,7 @@ ground.slidetime = 5
 ground.hittime  = 15
 ground.velocity = -4-(Map(PushBack))
 air.velocity = -1,-1
-air.hittime = ceil(cond(15-Map(HitstunScaling) < 7, 7, 15-Map(HitstunScaling)))+cond(enemy,movetype=A,99,0)
+air.hittime = ceil(cond(15-Map(HitstunScaling) < 4, 4, 15-Map(HitstunScaling)))+cond(enemy,movetype=A,99,0)
 forcenofall = 1
 fall.yvelocity = 0
 guard.ctrltime = 10

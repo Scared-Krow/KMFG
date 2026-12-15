@@ -227,6 +227,7 @@ menu.itemname.server.back = EXIT
 ; Submenu: Practice
 menu.itemname.menupractice = PRACTICE
 menu.itemname.menupractice.training = TRAINING
+menu.itemname.trials = COMBO TRIALS
 menu.itemname.menupractice.back = BACK
 
 ; Submenu: Mission
@@ -370,10 +371,11 @@ fadein.time = 10
 fadeout.time = 10
 rows = 5
 columns = 4
-wrapping = 0                       ;1 to let cursor wrap around
-pos = 479,128                       ;Position to draw to
+wrapping = 1                       ;1 to let cursor wrap around
+pos = 525,195                      ;Position to draw to
 showemptyboxes = 0                 ;1 to show empty boxes
-moveoveremptyboxes = 0            ;1 to allow cursor to move over empty boxes
+moveoveremptyboxes = 0             ;1 to allow cursor to move over empty boxes
+coopqueue = 1                      ;1 to allow character selection queuing in coop modes
 cell.size = 24,24                  ;x,y size of each cell (in pixels)
 cell.spacing = 4                   ;Space between each cell
 cell.bg.spr = 150,0                ;Note: Don't use animation for cells
@@ -423,6 +425,9 @@ cancel.snd = 100,2
 portrait.spr = 9000,0
 portrait.offset = 0,0
 portrait.scale = .25,.25
+portrait.loading.spr = 1000,0
+portrait.loading.offset = 0,0
+portrait.loading.scale = .25,.25
 title.offset = 640,48              ;Position of title (Arcade Mode, etc)
 title.font = 4,0,0                 ;Font of title (-1 for none)
 title.layerno = 2
@@ -488,14 +493,14 @@ cell.*-4.offset = -33, 0
 cell.*-5.xangle = 10
 cell.*-5.projection = perspective
 cell.*-5.focallength = 50
-cell.*-5.spacing = 14.5, -5.2
+cell.*-5.spacing = 14.5, -5
 cell.*-5.scale = 0.37,0.37
 cell.*-5.offset = -39, 0
 
 cell.*-6.xangle = 10
 cell.*-6.projection = perspective
 cell.*-6.focallength = 50
-cell.*-6.spacing = 16.25, -2.3
+cell.*-6.spacing = 16.25, -2.2
 cell.*-6.scale = 0.39,0.39
 cell.*-6.offset = -46, 0
 
@@ -520,6 +525,14 @@ cell.*-9.spacing = 23, 5
 cell.*-9.scale = 0.46,0.46
 cell.*-9.offset = -73, 0
 
+; If defined draws a sprite or anim from the screenpack on cells using the slot parameter in select.def.
+cell.slot.anim = 158
+;cell.slot.spr = -1, 0
+cell.slot.offset = 0, 0
+cell.slot.facing = 1
+cell.slot.scale = .25,.25
+cell.slot.layerno = 2
+
 ;Main big portraits
 p1.face.anim = 0                   ;Animated portraits
 p1.face.offset = 280, 560          ;Position to place the portrait
@@ -534,6 +547,20 @@ p1.face.random.offset = 300, 360
 p1.face.random.facing = 1
 p1.face.random.scale = 2, 2
 p1.face.random.layerno = 2
+
+p1.face.loading.anim = 151
+p1.face.loading.offset = 300, 360
+p1.face.loading.facing = 1
+p1.face.loading.scale = 2, 2
+p1.face.loading.layerno = 2
+
+p1.face.slot.anim = 156
+;p1.face.slot.spr = 155, 0
+p1.face.slot.offset = 320, 300
+p1.face.slot.facing = 1
+p1.face.slot.angle = 0
+p1.face.slot.scale = 0.2,0.2
+p1.face.slot.layerno = 2
 	
 p2.face.anim = 0
 p2.face.offset = 1000, 560
@@ -548,6 +575,20 @@ p2.face.random.offset = 960, 360
 p2.face.random.facing = 1
 p2.face.random.scale = 2, 2
 p2.face.random.layerno = 2
+
+p2.face.loading.anim = 151
+p2.face.loading.offset = 960, 360
+p2.face.loading.facing = 1
+p2.face.loading.scale = 1, 1
+p2.face.loading.layerno = 2
+
+p2.face.slot.anim = 156
+;p2.face.slot.spr = 155, 0
+p2.face.slot.offset = 960, 300
+p2.face.slot.facing = -1
+p2.face.slot.angle = 0
+p2.face.slot.scale = 0.2,0.2
+p2.face.slot.layerno = 2
 
 p1.face.done.anim = 181            ;Portrait to use when selection is confirmed
 p2.face.done.anim = 181
@@ -596,6 +637,27 @@ p2.face2.random.projection = perspective
 p2.face2.random.yangle = -70
 p2.face2.random.focallength = 400
 
+p1.face2.loading.spr = 1000, 1
+p1.face2.loading.offset = 0, 94
+p1.face2.loading.facing = 1
+p1.face2.loading.scale = 1, 1
+p1.face2.loading.layerno = 2
+p1.face2.loading.projection = perspective
+p1.face2.loading.yangle = 70
+p1.face2.loading.layerno = 2
+p1.face2.loading.focallength = 400
+p1.face2.loading.window = 0,46, 476,629
+
+p2.face2.loading.spr = 1000, 1
+p2.face2.loading.offset = 1280, 94
+p2.face2.loading.facing = -1
+p2.face2.loading.scale = 1, 1
+p2.face2.loading.layerno = 2
+p2.face2.loading.window = 802,46, 1280,629
+p2.face2.loading.projection = perspective
+p2.face2.loading.yangle = -70
+p2.face2.loading.focallength = 400
+
 ;Name
 p1.name.offset = 50,620                   ;Position to put name
 p1.name.font = 3,0,1, 210,210,255         ;Set to -1 for no display
@@ -624,11 +686,16 @@ stage.portrait.bg.anim = 110
 stage.portrait.bg.offset = -163, -144
 stage.portrait.bg.scale = 1.0, 1.0
 stage.portrait.bg.layerno = 2
-;stage.portrait.random.anim = 
+;stage.portrait.random.anim = 113
 stage.portrait.random.spr = 111,0
 stage.portrait.random.offset = -163, -144
 stage.portrait.random.scale = 1.0, 1.0
 stage.portrait.random.layerno = 2
+; stage.portrait.loading.spr = 
+stage.portrait.loading.anim = 113
+stage.portrait.loading.offset = -163, -144
+stage.portrait.loading.scale = 1.0, 1.0
+stage.portrait.loading.layerno = 2
 stage.portrait.window = 521, 567, 759, 665
 stage.portrait.layerno = 2
 
@@ -641,7 +708,7 @@ record.layerno = 2
 record.window = 
 
 ;P1 Team menu
-teammenu.move.wrapping = 0
+teammenu.move.wrapping = 1
 p1.teammenu.pos = 80, 160
 ;p1.teammenu.bg.spr = 
 p1.teammenu.selftitle.font = 3,0,0, 210,210,255
@@ -651,7 +718,7 @@ p1.teammenu.selftitle.offset = 130, 15
 p1.teammenu.selftitle.layerno = 2
 p1.teammenu.selftitle.projection = perspective
 p1.teammenu.selftitle.yangle = 52.5
-p1.teammenu.selftitle.focallength = 600
+p1.teammenu.selftitle.focallength = 200
 p1.teammenu.enemytitle.font = 3,0,0, 210,210,255
 p1.teammenu.enemytitle.text = TEAM MODE
 p1.teammenu.enemytitle.layerno = 2
@@ -659,7 +726,7 @@ p1.teammenu.enemytitle.scale = 0.75,0.75
 p1.teammenu.enemytitle.offset = 130, 15
 p1.teammenu.enemytitle.projection = perspective
 p1.teammenu.enemytitle.yangle = 52.5
-p1.teammenu.enemytitle.focallength = 600
+p1.teammenu.enemytitle.focallength = 200
 p1.teammenu.move.snd = 100,0
 p1.teammenu.value.snd = 100,0
 p1.teammenu.done.snd = 100,1
@@ -691,7 +758,7 @@ p2.teammenu.selftitle.layerno = 2
 p2.teammenu.selftitle.offset = -130, 15
 p2.teammenu.selftitle.projection = perspective
 p2.teammenu.selftitle.yangle = -52.5
-p2.teammenu.selftitle.focallength = 600
+p2.teammenu.selftitle.focallength = 200
 p2.teammenu.enemytitle.font = 3,1,0, 255,210,239
 p2.teammenu.enemytitle.text = TEAM MODE
 p2.teammenu.enemytitle.scale = 0.75,0.75
@@ -699,7 +766,7 @@ p2.teammenu.enemytitle.layerno = 2
 p2.teammenu.enemytitle.offset = -130, 15
 p2.teammenu.enemytitle.projection = perspective
 p2.teammenu.enemytitle.yangle = -52.5
-p2.teammenu.enemytitle.focallength = 600
+p2.teammenu.enemytitle.focallength = 200
 p2.teammenu.move.snd = 100,0
 p2.teammenu.value.snd = 100,0
 p2.teammenu.done.snd = 100,1
@@ -727,7 +794,7 @@ teammenu.itemname.simul = Simul
 teammenu.itemname.tag = Tag
 teammenu.itemname.turns = Turns
 
-paletteselect = 1
+paletteselect = 3
 ; Enables or disables palette selection menu in select screen. Accepted values:
 ; 0 - Palette menu disabled. Palette corresponds to key pressed when selecting character
 ; 1 - Palette menu enabled. Initial selected palette is 1
@@ -791,6 +858,16 @@ p2.palmenu.cancel.snd = 100, 2
 110,1, 0,0, 8
 110,2, 0,0, 8
 
+[Begin Action 113]
+113,0, 0,0, 4
+113,1, 0,0, 4
+113,2, 0,0, 4
+113,3, 0,0, 4
+113,4, 0,0, 4
+113,5, 0,0, 4
+113,6, 0,0, 4
+113,7, 0,0, 4
+
 [Begin Action 151]
 LoopStart
 151,2, 0,0, 20
@@ -813,6 +890,48 @@ Interpolate Scale
 151,2, 0,0, 20, , , 0.75
 Interpolate Scale
 151,2, 0,0, 3
+
+[Begin Action 155]
+155,0, 0,0, 8
+155,1, 0,0, 8
+155,2, 0,0, 8
+
+[Begin Action 156]
+156,0, 0,0, 3, , S
+156,1, 0,0, 3, , S
+156,2, 0,0, 3, , S
+156,3, 0,0, 3, , S
+156,4, 0,0, 3, , S
+156,5, 0,0, 3, , S
+156,6, 0,0, 3, , S
+156,7, 0,0, 3, , S
+156,8, 0,0, 3, , S
+156,9, 0,0, 3, , S
+156,10, 0,0, 3, , S
+156,11, 0,0, 3, , S
+156,12, 0,0, 3, , S
+156,13, 0,0, 3, , S
+156,14, 0,0, 3, , S
+156,15, 0,0, 3, , S
+
+[Begin Action 158]
+158,0, 0,0, 4, , AS255D0
+158,0, 0,1, 3, , AS157D56
+158,0, 0,2, 3, , AS73D255
+158,0, 0,3, 120, , AS0D255
+158,0, 0,2, 8, , AS73D255
+158,0, 0,1, 6, , AS157D56
+158,0, 0,0, 34, , AS256D0
+
+[Begin Action 159]
+159,0, 0,0, 3
+159,1, 0,0, 3
+159,2, 0,0, 3
+159,3, 0,0, 3
+159,4, 0,0, 3
+159,5, 0,0, 3
+159,6, 0,0, 3
+159,7, 0,0, 3
 
 [Begin Action 160] ;P1 active cursor
 160,0, 0,0, 3
@@ -1169,12 +1288,12 @@ done.time = 180
 
 ; Anim/text rendered during background loading
 loading.anim = 600
-loading.offset = 1222, 674
+loading.offset = 1222, 46
 loading.scale = 1.0, 1.0
 
 ; Anim/text rendered after background loading finishes
 loading.done.anim = 610
-loading.done.offset = 1222, 674
+loading.done.offset = 1222, 46
 loading.done.scale = 1.0, 1.0
 
 ; Anim/text rendered during background loading when vs screen is disabled
@@ -1306,7 +1425,7 @@ Interpolate Scale
 ;-------------------------------------------------------------------
 ;Demo mode definition
 [Demo Mode]
-enabled = 0               ;Set to 1 to enable demo mode, 0 to disable
+enabled = 1               ;Set to 1 to enable demo mode, 0 to disable
 select.enabled = 0        ;Set to 1 to display select screen, 0 to disable
 vsscreen.enabled = 0      ;Set to 1 to display versus screen, 0 to disable
 fadein.time = 50          ;Duration of the fade-in effect
@@ -2189,6 +2308,9 @@ movelist.arrow.down.offset = 0, 0
 movelist.arrow.down.facing = 1
 movelist.arrow.down.scale = 1.0, 1.0
 
+menu.done.key = a, x
+menu.cancel.key = m
+
 ; If custom menus are not declared, default menu screen layout is loaded.
 ; Refer to system.base.def for an example how to modify pause screen menus.
 
@@ -2199,8 +2321,9 @@ movelist.arrow.down.scale = 1.0, 1.0
 ;-------------------------------------------------------------------
 ;Training menu screen definition
 [Training Pause Menu]
+	; If not overridden, values used for [Pause Menu] are shared with this group.
 
-; Training specific parameters:
+	; Training specific parameters:
 	menu.valuename.dummycontrol_cooperative = Cooperative
 	menu.valuename.dummycontrol_ai = AI
 	menu.valuename.dummycontrol_manual = Manual
@@ -2244,11 +2367,6 @@ movelist.arrow.down.scale = 1.0, 1.0
 	menu.valuename.guardmode_all = All
 	menu.valuename.guardmode_instant = Instant
 
-	menu.valuename.recoverymode_neutral = Neutral
-	menu.valuename.recoverymode_forward = Forward
-	menu.valuename.recoverymode_back = Back
-	menu.valuename.recoverymode_up = Up
-
 	menu.valuename.atkdatadisp_none = Off
 	menu.valuename.atkdatadisp_vis = On
 
@@ -2280,10 +2398,21 @@ movelist.arrow.down.scale = 1.0, 1.0
 	menu.valuename.dir_2 = Down
 	menu.valuename.dir_4 = Back
 
+	menu.valuename.gear_a = A-Type
+	menu.valuename.gear_b = B-Type
+	menu.valuename.gear_c = C-Type
+
+	menu.valuename.super_a = Super 1
+	menu.valuename.super_b = Super 2
+
+	menu.valuename.meter_full = Full
 	menu.valuename.meter_normal = Normal
-	menu.valuename.meter_0 = 0 Bars
-	menu.valuename.meter_1 = 1 Bar
-	menu.valuename.meter_2 = 2 Bars
+
+	menu.valuename.pursuit_normal = Normal
+	menu.valuename.pursuit_0 = 0 Bars
+	menu.valuename.pursuit_1 = 1 Bar
+	menu.valuename.pursuit_2 = 2 Bars
+	menu.valuename.pursuit_3 = 3 Bars
 
 	menu.itemname.back = Continue
 
@@ -2317,6 +2446,8 @@ movelist.arrow.down.scale = 1.0, 1.0
 	
 	menu.itemname.menutraining.back = Back
 
+
+
 	menu.itemname.menuinput = Button Config
 	menu.itemname.menuinput.keyboard = Key Config
 	menu.itemname.menuinput.gamepad = Joystick Config
@@ -2347,17 +2478,17 @@ logo.storyboard = logo.def
 intro.storyboard = intro.def
 start.storyboard = 
 start.time = 600
-start.insert.text = Insert coin
-start.insert.offset = 640, 501
+start.insert.text = Insert Coin
+start.insert.offset = 640, 551
 start.insert.font = 3,0,0
 start.insert.scale = 1.0, 1.0
 start.insert.blinktime = 30
 start.press.text = Press Start
-start.press.offset = 640, 501
+start.press.offset = 640, 551
 start.press.font = 3,0,0
 start.press.scale = 1.0, 1.0
 start.press.blinktime = 30
-start.timer.offset = 1089, 696
+start.timer.offset = 1080, 680
 start.timer.font = 2,0,-1
 start.timer.scale = 1.0, 1.0
 start.timer.text = %i
@@ -2366,8 +2497,8 @@ start.timer.framespercount = 60
 start.timer.displaytime = 10
 start.done.snd = 100, 1
 credits.text = CREDITS: %02d
-credits.offset = 640, 696
-credits.font = 2,0,0
+credits.offset = 200, 680
+credits.font = 2,0,1
 credits.scale = 1.0, 1.0
 
 ; Flexible submenu grouping.
@@ -2378,61 +2509,83 @@ menu.itemname.arcade = ARCADE
 ;-------------------
 ;Attract mode screen background
 [AttractBGdef]
-bgclearcolor = 0,0,0
+bgclearcolor = 255,255,255
 
-[AttractBG Background Top]
+[AttractBG Background Sky]
 type = normal
 spriteno = 100,0
 layerno = 0
-start = 0,0
-tile = 1,1
-velocity = -1, -1
-window = 0,0, 1279,334
+start = -640,0
 
-[AttractBG Background Middle]
+[AttractBG Background Clouds Top]
+type = normal
+spriteno = 100,2
+layerno = 0
+start = -640, -50
+tile = 1,0
+velocity = -0.1, 0
+window = 0,0, 1279,959
+mask = 1
+
+[AttractBG Background Clouds Bottom]
+type = normal
+spriteno = 100,3
+layerno = 0
+start = -640, 0
+tile = 1,0
+velocity = -0.7, 0
+window = 0,0, 1279,959
+mask = 1
+
+
+[AttractBG Background Black Bars]
 type = normal
 spriteno = 100,1
 layerno = 0
-start = 0,0
-tile = 1,1
-velocity = -1, -1
-window = 0,335, 1279,631
-
-[AttractBG Background Bottom]
-type = normal
-spriteno = 100,0
-layerno = 0
-start = 0,0
-tile = 1,1
-velocity = -1, -1
-window = 0,632, 1279,959
-
-[AttractBG 1]
-type = normal
-spriteno = 100,0
-layerno = 0
-start = 0,0
-tile = 1,1
-velocity = -1, -1
-window = 0,332, 1279,334
+start = -640,0
 trans = add1
+mask = 1
 
-[AttractBG 2]
+[AttractBG Title LogoShadow]
 type = normal
-spriteno = 100,0
-layerno = 0
-start = 0,0
-tile = 1,1
-velocity = -1, -1
-window = 0,632, 1279,634
-trans = add1
+spriteno = 0, 2
+layerno = 1
+start = 0,255
+scalestart = 1.5,1.5
+mask = 1
+alpha = 256,96
+trans = add
+sin.y = 15, 264, 2
+
+[AttractBG Title LogoShadow]
+type = normal
+spriteno = 0, 3
+layerno = 1
+start = 0,255
+scalestart = 1.5,1.5
+mask = 1
+alpha = 256,96
+trans = add
+sin.y = 15, 264, 32
 
 [AttractBG Title Logo]
 type = normal
-spriteno = 0,0
-layerno = 0
-start = 0,140
+spriteno = 0, 0
+layerno = 1
+start = 0,255
+scalestart = 1.5,1.5
 mask = 1
+sin.y = 15, 264, 2
+
+[AttractBG Title Logo 2]
+type = normal
+spriteno = 0, 1
+layerno = 1
+start = 0,255
+scalestart = 1.5,1.5
+mask = 1
+sin.y = 15, 264, 32
+
 
 ;-------------------------------------------------------------------
 ;Challenger definition
@@ -2526,20 +2679,20 @@ p2.face.offset = 1280, 337
 p2.face.facing = -1
 p2.face.scale = 0.51, 0.51
 ;p2.face.window = 0, 0, 1280, 720
-p1.name.offset = 270, 135
-p1.name.font = 7,0,1
+p1.name.offset = 270, 85
+p1.name.font = 3,0,1, 210,210,255
 p1.name.scale = 1.0, 1.0
-p2.name.offset = 30, 471
-p2.name.font = 7,0,1
+p2.name.offset = 30, 421
+p2.name.font = 3,0,1, 255,210,239
 p2.name.scale = 1.0, 1.0
-p1.text.offset = 270, 177
+p1.text.offset = 270, 147
 p1.text.font = 7,0,1
 p1.text.scale = 1.0, 1.0
 p1.text.textspacing = 0
 p1.text.textdelay = 3
 p1.text.textwrap = w
 p1.text.window = 270,96, 1200,288
-p2.text.offset = 30, 513
+p2.text.offset = 30, 483
 p2.text.font = 7,0,1
 p2.text.scale = 1.0, 1.0
 p2.text.textspacing = 0

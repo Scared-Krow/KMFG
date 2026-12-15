@@ -203,6 +203,15 @@ time = 1
 buffer.time = 0
 
 [Command]
+name = "HOLD_R_TRAINING"
+COMMAND = /$R
+BUFFER.TIME = 0
+[Command]
+name = "HOLD_L_TRAINING"
+COMMAND = /$L
+BUFFER.TIME = 0
+
+[Command]
 name = "holdfwd"
 command = /$F
 time = 1

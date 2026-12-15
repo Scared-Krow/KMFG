@@ -237,9 +237,6 @@ end
 if getCommandLineValue("-debug") ~= nil then
 	toggleDebugDisplay()
 end
-if getCommandLineValue("-setport") ~= nil then
-	setListenPort(getCommandLineValue("-setport"))
-end
 if getCommandLineValue("-setvolume") ~= nil and getCommandLineValue("-nosound") == nil then
 	modifyGameOption('Sound.MasterVolume', getCommandLineValue("-setvolume"))
 end
@@ -639,7 +636,7 @@ function main.f_loadingRefresh()
 	end
 end
 
-main.pauseMenu = false
+main.pauseMenuActive = false
 require('external.script.debug')
 
 loadDebugFont(gameOption('Debug.Font'), gameOption('Debug.FontScale'))
@@ -843,8 +840,8 @@ function main.f_preloadTick(limit)
 				if state == 'ready' then
 					--print("Char preload ready ref=" .. tostring(ch.char_ref) .. " row=" .. tostring(row))
 					main.f_syncCharPaletteData(ch.char_ref)
-				elseif state == 'error' then
-					print("Char preload error ref=" .. tostring(ch.char_ref) .. " row=" .. tostring(row) .. ": " .. tostring(err))
+				-- elseif state == 'error' then
+					-- print("Char preload error ref=" .. tostring(ch.char_ref) .. " row=" .. tostring(row) .. ": " .. tostring(err))
 				end
 			end
 			if state == 'ready' then
@@ -864,8 +861,8 @@ function main.f_preloadTick(limit)
 				main.preload.stageState[stageNo] = state
 				if state == 'ready' then
 					--print("Stage preload ready stage=" .. tostring(stageNo))
-				elseif state == 'error' then
-					print("Stage preload error stage=" .. tostring(stageNo) .. ": " .. tostring(err))
+				-- elseif state == 'error' then
+					-- print("Stage preload error stage=" .. tostring(stageNo) .. ": " .. tostring(err))
 				end
 			end
 			if state == 'ready' then
@@ -940,7 +937,22 @@ end
 --; COMMAND LINE QUICK VS
 --;===========================================================
 function main.f_commandLine()
+	local flags = getCommandLineFlags()
+	local loadMotif = flags['-loadmotif'] ~= nil
+	if loadMotif then
+		main.f_default()
+	end
+	main.pauseMenu = loadMotif
+	setGameMode('quickvs')
+	if loadMotif then
+		start.f_selectReset(true)
+	end
 	setCredits(-1)
+	-- No need for asynchronous loading when running from command line. Fixes race conditions with Turns teammate faces
+	modifyGameOption('Config.BootLoadingMode', 0)
+	if not loadMotif then
+		loadFightScreen()
+	end
 	local ref = #main.t_selChars
 	local t_teamMode = {0, 0}
 	local t_numChars = {0, 0}
@@ -951,14 +963,10 @@ function main.f_commandLine()
 		tag = {gameOption('Options.Tag.Match.Wins'), gameOption('Options.Tag.Match.Wins')},
 	}
 	local roundTime = gameOption('Options.Time')
-	if getCommandLineValue("-loadmotif") == nil then
-		loadFightScreen()
-	end
 	setFightScreenElements({guardbar = gameOption('Options.GuardBreak'), stunbar = gameOption('Options.Dizzy'), redlifebar = gameOption('Options.RedLife')})
 	local frames = fightScreenVar("time.framespercount")
 	local t = {}
 	local t_assignedPals = {}
-	local flags = getCommandLineFlags()
 	for k, v in pairs(flags) do
 		if k:match('^-p[0-9]+$') then
 			local num = tonumber(k:match('^-p([0-9]+)'))
@@ -1032,6 +1040,10 @@ function main.f_commandLine()
 		if t_teamMode[side] == 3 then --Tag
 			t_framesMul[side] = t_numChars[side]
 		end
+		if loadMotif then
+			start.p[side].teamMode = t_teamMode[side]
+			start.p[side].numChars = t_numChars[side]
+		end
 	end
 	--Rounds to win. Determined by enemy team mode
 	for side = 1, 2 do
@@ -1059,34 +1071,47 @@ function main.f_commandLine()
 			end
 		end
 	end
-	if main.t_stageDef[stage:lower()] == nil then
-		if addStage(stage) == 0 then
+	local stageKey = stage:lower()
+	local stageRef = main.t_stageDef[stageKey]
+	if stageRef == nil then
+		if loadMotif then
+			stageRef = start.f_getStageRef(stage)
+		else
+			if addStage(stage) == 0 then
+				panicError("\nUnable to add stage: " .. stage .. "\n")
+			end
+			stageRef = #main.t_selStages + 1
+			main.t_stageDef[stageKey] = stageRef
+		end
+		if stageRef == nil then
 			panicError("\nUnable to add stage: " .. stage .. "\n")
 		end
-		main.t_stageDef[stage:lower()] = #main.t_selStages + 1
 	end
 	clearSelected()
 	setMatchNo(1)
-	selectStage(main.t_stageDef[stage:lower()])
+	selectStage(stageRef)
 	setTeamMode(1, t_teamMode[1], t_numChars[1])
 	setTeamMode(2, t_teamMode[2], t_numChars[2])
 	if gameOption('Debug.DumpLuaTables') then main.f_printTable(t, 'debug/t_quickvs.txt') end
 	local t_params = {}
 	--iterate over the table in -p order ascending
 	for _, v in main.f_sortKeys(t, function(t, a, b) return t[b].num > t[a].num end) do
-		if main.t_charDef[v.character:lower()] == nil then
-			if flags['-loadmotif'] ~= nil then
-				main.f_addChar(v.character, true, true)
+		local charKey = v.character:lower()
+		local charRef = main.t_charDef[charKey]
+		if charRef == nil then
+			if loadMotif then
+				charRef = start.f_getCharRef(v.character)
 			else
 				addChar(v.character)
-				main.t_charDef[v.character:lower()] = ref
+				charRef = ref
+				main.t_charDef[charKey] = charRef
 				ref = ref + 1
 			end
 		end
-		if main.t_charDef[v.character:lower()] == nil then
+		if charRef == nil then
 			panicError("\nUnable to add character. No such file or directory: " .. v.character .. "\n")
 		end
-		selectChar(v.player, main.t_charDef[v.character:lower()], v.pal)
+		selectChar(v.player, charRef, v.pal)
 		setCom(v.num, v.ai)
 		remapInput(v.num, v.input)
 		-- fold overrides into loadStart() params (p1.<member>.<field>=...)
@@ -1094,12 +1119,9 @@ function main.f_commandLine()
 		for k2, v2 in pairs(v.override) do
 			table.insert(t_params, 'p' .. v.player .. '.' .. member .. '.' .. k2 .. '=' .. tostring(v2))
 		end
-		if start ~= nil then
-			if start.p[v.player].t_selected == nil then
-				start.p[v.player].t_selected = {}
-			end
+		if loadMotif then
 			table.insert(start.p[v.player].t_selected, {
-				ref = main.t_charDef[v.character:lower()],
+				ref = charRef,
 				pal = v.pal,
 				pn = start.f_getPlayerNo(v.player, #start.p[v.player].t_selected + 1)
 			})
@@ -1123,19 +1145,21 @@ function main.f_commandLine()
 			print(getSessionWarning())
 			os.exit()
 		end
-		main.f_clearShuffleTables()
+		if loadMotif then
+			main.f_clearShuffleTables()
+		end
 		refresh()
 	end
-	local params = table.concat(t_params, ", ")
-	if params == '' then
-		loadStart()
+	if loadMotif then
+		table.insert(t_params, 1, start.f_buildLoadStartParams())
 	else
-		loadStart(params)
+		table.insert(t_params, 'pausemenu=false')
 	end
+	loadStart(table.concat(t_params, ', '))
 	while loading() do
 		--do nothing
 	end
-	local winner = game()
+	game()
 	if flags['-log'] ~= nil then
 		main.f_printTable(getGameStats().Matches[matchNo()], flags['-log'])
 	end
@@ -1250,6 +1274,8 @@ function main.f_drawInput(textData, text, sec, background, overlay, defaultInput
 		--end loop
 		refresh()
 	end
+	resetKey()
+	resetTokenGuard()
 	return input
 end
 
@@ -1404,6 +1430,10 @@ function main.f_addChar(line, playable, loading, slot)
 		table.insert(main.t_selGrid, {['chars'] = {row}, ['slot'] = 1})
 	else
 		table.insert(main.t_selGrid[#main.t_selGrid].chars, row)
+		-- marks all chars using this slot
+		for _, idx in ipairs(main.t_selGrid[#main.t_selGrid].chars) do
+			main.t_selChars[idx].hasSlot = true
+		end
 	end
 	for _, v in ipairs({'next', 'previous', 'select'}) do
 		if main.t_selChars[row][v] ~= nil then
@@ -1879,7 +1909,9 @@ function main.f_default()
 		stunbar = gameOption('Options.Dizzy'),
 		redlifebar = gameOption('Options.RedLife'),
 	}
-	main.luaPath = 'external/script/default.lua' --path to script executed by start.f_selectMode()
+	main.defaultLuaPath = 'external/script/default.lua'
+	main.luaPath = main.defaultLuaPath
+	main.pauseMenu = true
 	main.makeRoster = false --if default roster for each match should be generated before first match
 	main.matchWins = { --amount of rounds to win for each team side and team mode
 		draw = {gameOption('Options.Match.MaxDrawGames'), gameOption('Options.Match.MaxDrawGames')},
@@ -2103,6 +2135,7 @@ main.t_itemname = {
 		main.matchWins.tag = {1, 1}
 		main.numSimul = {2, 2}
 		main.numTag = {2, 2}
+		main.pauseMenu = false
 		main.persistLife = true
 		main.persistMusic = true
 		main.persistRounds = true
@@ -2142,6 +2175,7 @@ main.t_itemname = {
 		main.motif.winscreen = true
 		main.numSimul = {2, 2}
 		main.numTag = {2, 2}
+		main.pauseMenu = false
 		main.resetScore = true
 		main.stageOrder = true
 		main.storyboard.credits = true
@@ -2169,6 +2203,7 @@ main.t_itemname = {
 		main.motif.victoryscreen = true
 		main.orderSelect[1] = true
 		main.orderSelect[2] = true
+		main.pauseMenu = false
 		main.selectMenu[2] = true
 		main.stageMenu = true
 		main.teamMenu[1].simul = true
@@ -2192,6 +2227,7 @@ main.t_itemname = {
 	end,
 	--RANDOMTEST
 	['randomtest'] = function(t, item)
+		main.pauseMenu = false
 		setGameMode('randomtest')
 		hook.run("main.t_itemname", t, item)
 		return main.f_randomtest
@@ -2311,6 +2347,7 @@ main.t_itemname = {
 		--main.fightscreen.p2ailevel = true
 		main.makeRoster = true
 		main.motif.hiscore = true
+		main.motif.losescreen = true
 		main.motif.winscreen = true
 		main.matchWins.draw = {0, 0}
 		main.matchWins.simul = {1, 1}
@@ -3072,10 +3109,13 @@ function main.f_replay()
 		elseif getKey(motif.replay_info.menu.item.rename.keycode) then
 			t, item = main.f_renameReplay(item, t)
 		elseif getInput(-1, motif[main.group].menu.done.key) then
+			main.f_waitForPreloads(true)
 			sndPlay(motif.Snd, motif[main.group].cursor.done.snd.default[1], motif[main.group].cursor.done.snd.default[2])
 			if enterReplay(t[item].itemname) and synchronize() then
+				main.replayActive = true
 				enterSyncedNetplayMenu()
 			end
+			main.replayActive = false
 			replayStop()
 			exitNetPlay()
 			exitReplay()
@@ -3440,6 +3480,7 @@ end
 
 function main.f_demoStart()
 	main.f_default()
+	main.pauseMenu = false
 	local palState = {}
 	setFightScreenElements({bars = motif.demo_mode.fight.bars.display})
 	setGameMode('demo')
@@ -3456,7 +3497,7 @@ function main.f_demoStart()
 	end
 	hook.run("main.t_itemname", t, item)
 	--clearColor(motif[main.background].bgclearcolor[1], motif[main.background].bgclearcolor[2], motif[main.background].bgclearcolor[3])
-	loadStart()
+	loadStart(start.f_buildLoadStartParams())
 	game()
 	if not motif.attract_mode.enabled then
 		if introWaitCycles >= motif.demo_mode.intro.waitcycles then
@@ -3479,8 +3520,9 @@ end
 
 --randomtest
 function main.f_randomtest()
-	main.f_default()
 	while true do
+		clearSelected()
+		resetGameParams()
 		local palState = {}
 		local teamMode = math.random(0, 3)
 		local numChars = 1
@@ -3492,6 +3534,11 @@ function main.f_randomtest()
 			numChars = math.random(gameOption('Options.Tag.Min'), gameOption('Options.Tag.Max'))
 		end
 		for side = 1, 2 do
+			start.p[side].teamMode = teamMode
+			start.p[side].numChars = numChars
+			start.p[side].turnsOffset = 0
+			start.p[side].t_selected = {}
+			start.p[side].t_selTemp = {}
 			setTeamMode(side, teamMode, numChars)
 			for i = 1, numChars do
 				local pn = (i - 1) * 2 + side
@@ -3501,10 +3548,16 @@ function main.f_randomtest()
 				local ch = main.t_randomChars[math.random(1, #main.t_randomChars)]
 				local pal = main.f_getUniquePalette(ch, palState)
 				selectChar(side, ch, pal)
+				table.insert(start.p[side].t_selected, {
+					ref = ch,
+					pal = pal,
+					pn = start.f_getPlayerNo(side, i),
+				})
 			end
 		end
+		start.f_setRounds(nil, {})
 		start.f_setStage()
-		loadStart()
+		loadStart(start.f_buildLoadStartParams())
 		game()
 		refresh()
 		if getWinnerTeam() == -1 then
@@ -3933,7 +3986,11 @@ end
 local t_modules = {}
 for _, v in ipairs(getDirectoryFiles('external/mods')) do
 	if v:lower():match('%.([^%.\\/]-)$') == 'lua' then
-		table.insert(t_modules, v)
+		local fileName = v:match("[^/\\]+$") or v
+		-- Lua files prefixed with '-' are excluded from autoloading
+		if not fileName:match("^%-") then
+			table.insert(t_modules, v)
+		end
 	end
 end
 
@@ -3975,8 +4032,7 @@ main.f_start()
 menu.f_start()
 options.f_start()
 
-if getCommandLineValue("-p1") ~= nil and getCommandLineValue("-p2") ~= nil then
-	main.f_default()
+if getCommandLineValue("-p1") ~= nil and getCommandLineValue("-p2") ~= nil and getCommandLineValue("-loadmotif") ~= nil then
 	main.f_commandLine()
 end
 

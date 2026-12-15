@@ -40,6 +40,14 @@ map = "HitstunScaling"
 ignorehitpause = 1
 persistent = 0
 
+[State -2, Light Chain]
+type = mapadd
+trigger1 = movecontact
+value = 1
+map = "LightChain"
+ignorehitpause = 1
+persistent = 0
+
 [State 200, 1]
 type = HitDef
 trigger1 = !MoveContact && !MoveReversed
@@ -62,7 +70,7 @@ guard.velocity = -3.15
 airguard.velocity = -1.75,-1.25
 air.type = High                  ;Type: High, Low, Trip (def: same as ground.type)
 air.velocity = -1,-2        ;X-velocity at which opponent is pushed,
-air.hittime = ceil(cond(20-Map(HitstunScaling) < 8, 8, 20-Map(HitstunScaling)))
+air.hittime = ceil(cond(20-Map(HitstunScaling) < 4, 4, 20-Map(HitstunScaling)))
 forcenofall = 1
 fall.yvelocity = 0
 guard.ctrltime = 10
@@ -1046,6 +1054,14 @@ map = "HitstunScaling"
 ignorehitpause = 1
 persistent = 0
 
+[State -2, Light Chain]
+type = mapadd
+trigger1 = movecontact
+value = 1
+map = "LightChain"
+ignorehitpause = 1
+persistent = 0
+
 [State 400, 1]
 type = PlaySnd
 trigger1 = Time = 1
@@ -1072,7 +1088,7 @@ ground.hittime  = 13
 ground.velocity = -3-(Map(PushBack))
 guard.velocity = -3
 air.velocity = -1,-1.35
-air.hittime = ceil(cond(22-Map(HitstunScaling) < 5, 5, 22-Map(HitstunScaling)))
+air.hittime = ceil(cond(22-Map(HitstunScaling) < 4, 4, 22-Map(HitstunScaling)))
 air.fall = 1
 guard.ctrltime = 11
 guard.hittime = 11
@@ -1393,6 +1409,14 @@ map = "HitstunScaling"
 ignorehitpause = 1
 persistent = 0
 
+[State -2, Light Chain]
+type = mapadd
+trigger1 = movecontact
+value = 1
+map = "LightChain"
+ignorehitpause = 1
+persistent = 0
+
 
 [State 0, StateTypeSet]
 type = StateTypeSet
@@ -1427,7 +1451,7 @@ ground.hittime  = 15
 ground.velocity = -4-(Map(PushBack))
 air.velocity = -1.25,-2
 airguard.velocity = -1.5,-2
-air.hittime = ceil(cond(18-Map(HitstunScaling) < 5, 5, 18-Map(HitstunScaling)))+cond(enemy,movetype=A,99,0)
+air.hittime = ceil(cond(18-Map(HitstunScaling) < 4, 4, 18-Map(HitstunScaling)))+cond(enemy,movetype=A,99,0)
 air.fall = 1
 fall.yvelocity = 0
 guard.ctrltime = 10

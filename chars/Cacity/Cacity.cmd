@@ -442,6 +442,7 @@ trigger1 = ctrl
 [State -1, 5A]
 type = ChangeState
 value = 200
+triggerall = Map(LightChain)<3
 triggerall = command = "x"
 triggerall = command != "holddown"
 trigger1 = statetype != A
@@ -495,6 +496,7 @@ trigger2 = movecontact
 [State -1, 2A]
 type = ChangeState
 value = 400
+triggerall = Map(LightChain)<3
 triggerall = command = "x"
 triggerall = command = "holddown"
 triggerall = statetype != A
@@ -541,6 +543,7 @@ trigger2 = movecontact
 [State -1, jA]
 type = ChangeState
 value = 600
+triggerall = Map(LightChain)<3
 triggerall = command = "x"
 trigger1 = statetype = A
 trigger1 = ctrl

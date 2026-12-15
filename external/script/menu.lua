@@ -29,15 +29,14 @@ menu.t_valuename = {
 		{itemname = 'wjump', displayname = motif.pause_menu.training_pause_menu.menu.valuename.dummymode_wjump},
 	},
 	guardmode = {
-		{itemname = 'none', displayname = motif.pause_menu.training_pause_menu.menu.valuename.guardmode_none},		--0
-		{itemname = 'all', displayname = motif.pause_menu.training_pause_menu.menu.valuename.guardmode_auto},		--1
-		{itemname = 'auto', displayname = motif.pause_menu.training_pause_menu.menu.valuename.guardmode_all},		--2
+		{itemname = 'none', displayname = motif.pause_menu.training_pause_menu.menu.valuename.guardmode_none},
+		{itemname = 'auto', displayname = motif.pause_menu.training_pause_menu.menu.valuename.guardmode_auto}, --1
+		{itemname = 'all', displayname = motif.pause_menu.training_pause_menu.menu.valuename.guardmode_all},		--2
+		{itemname = 'instant', displayname = motif.pause_menu.training_pause_menu.menu.valuename.guardmode_instant},	--3
 	},
 	fallrecovery = {
-		{itemname = 'neutral', displayname = motif.pause_menu.training_pause_menu.menu.valuename.recoverymode_neutral}, -- 0
-		{itemname = 'back', displayname = motif.pause_menu.training_pause_menu.menu.valuename.recoverymode_back}, -- 1
-		{itemname = 'forward', displayname = motif.pause_menu.training_pause_menu.menu.valuename.recoverymode_forward}, -- 2 
-		{itemname = 'up', displayname = motif.pause_menu.training_pause_menu.menu.valuename.recoverymode_up}, -- 3
+		{itemname = 'none', displayname = motif.pause_menu.training_pause_menu.menu.valuename.fallrecovery_none},
+		{itemname = 'backroll', displayname = motif.pause_menu.training_pause_menu.menu.valuename.fallrecovery_roll},
 	},
 	distance = {
 		{itemname = 'any', displayname = motif.pause_menu.training_pause_menu.menu.valuename.distance_any},
@@ -64,8 +63,7 @@ menu.t_valuename = {
 	},
 	regen = {
 		{itemname = 'instant', displayname = motif.pause_menu.training_pause_menu.menu.valuename.regen_instant}, -- 0
-		{itemname = 'delayed', displayname = motif.pause_menu.training_pause_menu.menu.valuename.regen_delay}, -- 1
-		{itemname = 'none', displayname = motif.pause_menu.training_pause_menu.menu.valuename.regen_off}, -- 2
+		{itemname = 'none', displayname = motif.pause_menu.training_pause_menu.menu.valuename.regen_off}, -- 1
 	},
 	dir = {
 		{itemname = 'neutral', displayname = motif.pause_menu.training_pause_menu.menu.valuename.dir_5},
@@ -85,11 +83,25 @@ menu.t_valuename = {
 		{itemname = 'd', displayname = motif.pause_menu.training_pause_menu.menu.valuename.buttonjam_d},
 		{itemname = 'w', displayname = motif.pause_menu.training_pause_menu.menu.valuename.buttonjam_w},
 	},
+	gear = {
+		{itemname = 'a', displayname = motif.pause_menu.training_pause_menu.menu.valuename.gear_a}, -- 0
+		{itemname = 'b', displayname = motif.pause_menu.training_pause_menu.menu.valuename.gear_b}, -- 1
+		--{itemname = 'c', displayname = motif.pause_menu.training_pause_menu.menu.valuename.gear_c}, -- 2
+	},
+	super = {
+		{itemname = 'a', displayname = motif.pause_menu.training_pause_menu.menu.valuename.super_a}, -- 0
+		{itemname = 'b', displayname = motif.pause_menu.training_pause_menu.menu.valuename.super_b}, -- 1
+	},
 	meter = {
-		{itemname = 'normal', displayname = motif.pause_menu.training_pause_menu.menu.valuename.meter_normal}, -- 0
-		{itemname = 'zero', displayname = motif.pause_menu.training_pause_menu.menu.valuename.meter_0}, -- 0
-		{itemname = 'one', displayname = motif.pause_menu.training_pause_menu.menu.valuename.meter_1}, -- 1
-		{itemname = 'two', displayname = motif.pause_menu.training_pause_menu.menu.valuename.meter_2}, -- 1
+		{itemname = 'full', displayname = motif.pause_menu.training_pause_menu.menu.valuename.meter_full}, 
+		{itemname = 'normal', displayname = motif.pause_menu.training_pause_menu.menu.valuename.meter_normal},
+	},
+	pursuit = {
+		{itemname = 'normal', displayname = motif.pause_menu.training_pause_menu.menu.valuename.pursuit_normal}, -- 0
+		{itemname = 'zero', displayname = motif.pause_menu.training_pause_menu.menu.valuename.pursuit_0}, -- 0
+		{itemname = 'one', displayname = motif.pause_menu.training_pause_menu.menu.valuename.pursuit_1}, -- 1
+		{itemname = 'two', displayname = motif.pause_menu.training_pause_menu.menu.valuename.pursuit_2}, -- 1
+		{itemname = 'three', displayname = motif.pause_menu.training_pause_menu.menu.valuename.pursuit_3}, -- 1
 	},
 }
 
@@ -171,7 +183,7 @@ menu.t_itemname = {
                 if getInput(-1, sec.menu.done.key) then
                         if menu.currentMenu[1] == menu.currentMenu[2] then
                                 sndPlay(motif.Snd, sec.exit.snd[1], sec.exit.snd[2])
-                                menu.pauseExitDelay = gameOption('Input.PauseExitDelay')
+                                menu.pauseExitDelay = 1
                         else
                                 sndPlay(motif.Snd, sec.cancel.snd[1], sec.cancel.snd[2])
                         end
@@ -362,7 +374,7 @@ menu.t_itemname = {
 			sndPlay(motif.Snd, sec.cursor.done.snd[1], sec.cursor.done.snd[2])
 			--togglePause(false)
 			resetRound()
-			main.pauseMenu = false
+			main.pauseMenuActive = false
 			return false
 		end
 		return true
@@ -373,7 +385,7 @@ menu.t_itemname = {
 			sndPlay(motif.Snd, sec.cursor.done.snd[1], sec.cursor.done.snd[2])
 			--togglePause(false)
 			reload()
-			main.pauseMenu = false
+			main.pauseMenuActive = false
 			return false
 		end
 		return true
@@ -394,7 +406,7 @@ menu.t_itemname = {
 			--togglePause(false)
 			endMatch()
 			start.characterchange = true
-			main.pauseMenu = false
+			main.pauseMenuActive = false
 			start.f_selectReset(false)
 			return false
 		end
@@ -407,7 +419,7 @@ menu.t_itemname = {
 			--togglePause(false)
 			endMatch()
 			start.exit = true
-			main.pauseMenu = false
+			main.pauseMenuActive = false
 			return false
 		end
 		return true
@@ -420,6 +432,8 @@ for k, v in pairs(options.t_itemname) do
 		menu.t_itemname[k] = v
 	end
 end
+
+menu.pauseExitDelay = -1
 
 -- Shared menu loop logic
 function menu.f_createMenu(tbl, sec, bg, bool_main)
@@ -445,7 +459,7 @@ function menu.f_createMenu(tbl, sec, bg, bool_main)
 		if esc() or getInput(-1, sec.menu.cancel.key) then
 			if bool_main then
 				sndPlay(motif.Snd, sec.exit.snd[1], sec.exit.snd[2])
-				menu.pauseExitDelay = gameOption('Input.PauseExitDelay')
+				menu.pauseExitDelay = 1
 			else
 				sndPlay(motif.Snd, sec.cancel.snd[1], sec.cancel.snd[2])
 			end
@@ -503,8 +517,17 @@ menu.t_vardisplay = {
 	['dir'] = function()
 		return menu.t_valuename.dir[menu.dir or 1].displayname
 	end,
+	['gear'] = function()
+		return menu.t_valuename.gear[menu.gear or 1].displayname
+	end,
+	['super'] = function()
+		return menu.t_valuename.super[menu.super or 1].displayname
+	end,
 	['meter'] = function()
 		return menu.t_valuename.meter[menu.meter or 1].displayname
+	end,
+	['pursuit'] = function()
+		return menu.t_valuename.pursuit[menu.pursuit or 1].displayname
 	end,
 	['regen'] = function()
 		return menu.t_valuename.regen[menu.regen or 1].displayname
@@ -724,7 +747,7 @@ menu.movelistChar = 1
 function menu.f_init()
 	esc(false)
 	togglePause(true)
-	main.pauseMenu = true
+	main.pauseMenuActive = true
 	bgReset(motif.optionbgdef.BGDef)
 	local id = f_pauseMenuIdFromKey(f_pauseMenuKey(gameMode()))
 	if id == '' or menu.t_menuIndex == nil or menu.t_menuIndex[id] == nil then
@@ -750,8 +773,6 @@ function menu.f_init()
 		menu.currentMenuId = 'menu'
 	end
 end
-
-menu.pauseExitDelay = -1
 
 function menu.f_run()
 	local entry = nil
@@ -782,7 +803,7 @@ function menu.f_run()
 		else
 			menu.pauseExitDelay = -1 --prevent retriggering at 0
 			togglePause(false)
-			main.pauseMenu = false
+			main.pauseMenuActive = false
 			return false
 		end
 	end
@@ -800,7 +821,7 @@ function menu.f_run()
 	else
 		menu.currentMenu[1]()
 	end
-	return main.pauseMenu
+	return main.pauseMenuActive
 end
 
 -- Reset selection/scroll state recursively for a menu table (root + submenus)

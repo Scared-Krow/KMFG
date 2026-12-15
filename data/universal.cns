@@ -1148,6 +1148,13 @@ trigger1 = Statetype != A
 value = 0
 map = "SJ"
 
+[State -2, Light Chain Reset]
+type = mapset
+trigger1 = ctrl
+trigger2 = stateno != 200 && stateno != 400 && stateno != 600
+value = 0
+map = "LightChain"
+
 ;-------PUSHBLOCK----------
 
 [State 0, VelAdd]

@@ -66,6 +66,12 @@ anim = 1002
 velset = 35,0
 ctrl = 0
 
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA,NA,SA,HA,NP,SP,HP,NT,ST,HT
+time = 1
+
 [State 0, EnvShake]
 type = EnvShake
 trigger1 = time = 1
@@ -263,6 +269,12 @@ physics = N
 anim = 1002
 velset = 20,-15
 ctrl = 0
+
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA,NA,SA,HA,NP,SP,HP,NT,ST,HT
+time = 1
 
 [State -2, Repeated Damage Scaling]
 type = mapset
@@ -463,6 +475,12 @@ anim = 1002
 velset = 25,18
 ctrl = 0
 
+
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA,NA,SA,HA,NP,SP,HP,NT,ST,HT
+time = 1
 
 [State -2, Starter Damage Scaling]
 type = mapset
@@ -1001,6 +1019,12 @@ anim = 1002
 velset = 35,0
 ctrl = 0
 
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA,NA,SA,HA,NP,SP,HP,NT,ST,HT
+time = 1
+
 [State -2, Starter Damage Scaling]
 type = mapset
 trigger1 = movehit=1 && combocount=1
@@ -1429,7 +1453,7 @@ persistent = 0
 type = mapset
 triggerall = animelem = 8
 trigger1 = movehit && combocount>1
-value = Map(DamageScaling)-.125
+value = Map(DamageScaling)-.2
 map = "DamageScaling"
 ignorehitpause = 1
 persistent = 0
@@ -1547,6 +1571,12 @@ physics = N
 anim = 1002
 velset = 0,20
 ctrl = 0
+
+[State 0, NotHitBy]
+type = NotHitBy
+trigger1 = 1
+value = SCA,NA,SA,HA,NP,SP,HP,NT,ST,HT
+time = 1
 
 [State -2, Starter Damage Scaling]
 type = mapset

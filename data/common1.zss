@@ -28,24 +28,18 @@ if cond(anim = 5, animTime = 0, anim != 0) {
 if time = 0 {
 	velSet{y: 0}
 }
-if time = 4 || abs(vel x) < const(movement.stand.friction.threshold) {
-	velSet{x: 0}
-}
+
 if !alive {
 	changeState{value: 5050; ctrl: 0}
 }
 
 #-------------------------------------------------------------------------------
 # Stand to Crouch
-[StateDef 10; type: C; physics: C; anim: 10; ctrl: 1;]
+[StateDef 10; type: C; physics: C; anim: 10; ctrl: 1; velset: vel x;]
 
 
 if time = 0 {
-	velMul{x: .75}
 	ctrlSet{value: 1}
-}
-if abs(vel x) < const(movement.crouch.friction.threshold) {
-	velSet{x: 0}
 }
 if animTime = 0 {
 	changeState{value: 11}
@@ -53,13 +47,10 @@ if animTime = 0 {
 
 #-------------------------------------------------------------------------------
 # Crouching
-[StateDef 11; type: C; physics: C; anim: 11; sprpriority: 0;]
+[StateDef 11; type: C; physics: C; anim: 11; sprpriority: 0; velset: vel x;]
 
 if anim = 6 && animTime = 0 {
 	changeAnim{value: 11}
-}
-if abs(vel x) < const(movement.crouch.friction.threshold) {
-	velSet{x: 0}
 }
 
 #-------------------------------------------------------------------------------
@@ -417,9 +408,11 @@ if time = 0 {
 
 #-------------------------------------------------------------------------------
 # Stand guard hit (knocked back)
-[StateDef 151; type: S; movetype: H; physics: S; anim: 150;]
+[StateDef 151; type: S; movetype: H; physics: N; anim: 150;]
 
 call IkSys_GuardKnockedBack(130);
+
+velMul{x: .85}
 
 #-------------------------------------------------------------------------------
 # Crouch guard hit (shaking)
@@ -432,9 +425,11 @@ if time = 0 {
 
 #-------------------------------------------------------------------------------
 # Crouch guard hit (knocked back)
-[StateDef 153; type: C; movetype: H; physics: C; anim: 151;]
+[StateDef 153; type: C; movetype: H; physics: N; anim: 151;]
 
 call IkSys_GuardKnockedBack(131);
+
+velMul{x: .85}
 
 #-------------------------------------------------------------------------------
 # Air guard hit (shaking)
@@ -556,9 +551,11 @@ if hitShakeOver {
 
 #-------------------------------------------------------------------------------
 # Stand get-hit (knocked back)
-[StateDef 5001; type: S; movetype: H; physics: S; sprPriority: 0;]
+[StateDef 5001; type: S; movetype: H; physics: N; sprPriority: 0;]
 
 call GetHitKnockedBack(5005 + (getHitVar(groundType) = 2) * 10, 0);
+
+velMul{x: .85}
 #-------------------------------------------------------------------------------
 # Crouch get-hit (shaking)
 [StateDef 5010; type: C; movetype: H; physics: N; velset: 0, 0; sprPriority: 0;]
@@ -585,9 +582,11 @@ if anim = 5020 {
 
 #-------------------------------------------------------------------------------
 # Crouch get-hit (knocked back)
-[StateDef 5011; type: C; movetype: H; physics: C; sprPriority: 0;]
+[StateDef 5011; type: C; movetype: H; physics: N; sprPriority: 0;]
 
 call GetHitKnockedBack(5025, 11);
+
+velMul{x: .85}
 
 #-------------------------------------------------------------------------------
 # Air get-hit (shaking)
@@ -685,7 +684,7 @@ if time > 0 {
 if alive && gethitvar(hittime) = -1 {
 		changeState{value: 5210}
 }
-if vel y > 0 && pos y >= 15 {
+if vel y > 0 && pos y >= const(movement.air.gethit.groundlevel) {
 	changeState{value: 5210}
 }
 
@@ -780,24 +779,31 @@ if hitOver {
 }
 
 #-------------------------------------------------------------------------------
-[Function HitGroundEffect(vely)]
+[Function HitGroundEffect()]
+
 if time = 0 {
-	explod{
-		anim: F(60 + ($vely > const240p(5)) + ($vely > const240p(14)));
+	if vel y >= 10 {
+		playSnd{value: F7, 2}
+		explod{
+		anim: F(62);
 		postype: none; #p1
 		pos: pos x + cameraPos x, 0; #0, 0
 		facing: facing;
-		sprpriority: ifElse($vely <= const240p(14), -10, 10);
+		sprpriority: 10;
+		}
+		
 	}
-} else {
-	gameMakeAnim{
-		value: 60 + ($vely > 5) + ($vely > 14);
-		pos: 0, 0;
-		under: $vely <= 14;
+	else {
+		playSnd{value: F7, 0}
+		explod{
+		anim: F(61);
+		postype: none; #p1
+		pos: pos x + cameraPos x, 0; #0, 0
+		facing: facing;
+		sprpriority: 10;
+		}
 	}
 }
-playSnd{value: F7, ($vely > const240p(5)) + ($vely > const240p(14))}
-
 #-------------------------------------------------------------------------------
 # Downed get-hit (hit ground from fall)
 [StateDef 5100; type: L; movetype: H; physics: N; sprPriority: 0;]
@@ -820,7 +826,14 @@ if time = 0 {
 		changeState{value: 5110}
 	}
 } else if time = 1 {
-	call HitGroundEffect(sysVar(1));
+	playSnd{value: F7, 2}
+	explod{
+	anim: F(62);
+	postype: none; #p1
+	pos: pos x + cameraPos x, 0; #0, 0
+	facing: facing;
+	sprpriority: 10;
+}
 } else if time = 3 {
 	hitFallDamage{}
 }
@@ -875,8 +888,16 @@ if time = 0 {
 	if getHitVar(fall.yVel) {
 		sysVar(1) := floor(vel y);
 	}
-	if !sysVar(0) {
-		call HitGroundEffect(sysVar(1));
+	if time = 0 {
+		playSnd{value: F7, 0}
+		explod{
+		anim: F(61);
+		postype: none; #p1
+		pos: pos x + cameraPos x, 0; #0, 0
+		facing: facing;
+		sprpriority: 10;
+		}
+
 	}
 	velSet{y: 0}
 }
@@ -940,7 +961,7 @@ if time = 0 {
 velAdd{y: getHitVar(yAccel)}
 if vel y > 0 {velMul{y: 1.025}}
 
-if vel y > 0 && pos y >= const(movement.air.gethit.groundlevel) 
+if vel y > 0 && pos y >= const(movement.air.gethit.groundlevel) + 10
 {
 	selfState{value: 5113}
 }
@@ -965,8 +986,16 @@ if time = 0 {
 	if getHitVar(fall.yVel) {
 		sysVar(1) := floor(vel y);
 	}
-	if !sysVar(0) {
-		call HitGroundEffect(sysVar(1));
+	if time = 0 {
+		playSnd{value: F7, 0}
+		explod{
+		anim: F(61);
+		postype: none; #p1
+		pos: pos x + cameraPos x, 0; #0, 0
+		facing: facing;
+		sprpriority: 10;
+		}
+
 	}
 	velSet{y: 0}
 }

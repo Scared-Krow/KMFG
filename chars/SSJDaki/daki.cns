@@ -32,7 +32,7 @@ draw.offset = 0,1
 [Velocity]
 walk.fwd  = 2
 walk.back = -1.8    
-run.fwd  = 4.25, 0    
+run.fwd  = 4.4, 0    
 run.back = -4.5,-3.8 
 jump.neu = 0,-8.5
 jump.back = -2.55    
@@ -55,8 +55,8 @@ airjump.num = 0
 airjump.height = 100  
 yaccel = .45        
 stand.friction = .875
-crouch.friction = .85
-stand.friction.threshold = 2          
+crouch.friction = .875
+stand.friction.threshold = .05         
 crouch.friction.threshold = .05      
 air.gethit.groundlevel = 0           
 air.gethit.groundrecover.ground.threshold = 0 
@@ -123,13 +123,46 @@ trigger1 = Anim != 21 && Anim != 5
 trigger2 = Anim = 5 && AnimTime = 0
 value = 21
 
+;---------------------------------------------------------------------------
+; Run forward
+[Statedef 100]
+type    = S
+physics = S
+anim = 100
+sprpriority = 1
+ctrl = 1
+
+[State 100, 1]
+type = VelSet
+trigger1 = 1
+x = const(velocity.run.fwd.x)
+
+[State 100, 2] ;Prevent run from canceling into walk
+type = AssertSpecial
+trigger1 = 1
+flag = NoWalk
+
+[State 100, 3] ;Prevent from turning
+type = AssertSpecial
+trigger1 = 1
+flag = NoAutoTurn
+
+[State 100, 4]
+type = ChangeState
+trigger1 = command != "holdfwd"
+value = 0
+
+[State 100, 4]
+type = ChangeState
+trigger1 = command = "up"
+value = 40
 
 ;---------------------------------------------------------------------------
 ; Back Dash
 [Statedef 105]
 type = S
 movetype = I
-physics = S
+physics = N
 ctrl = 0
 anim = 105
 
@@ -160,6 +193,16 @@ flag = nowalk
 type = VelSet
 trigger1 = animelem = 1
 x = -6
+
+[State 0, VelMul]
+type = VelMul
+trigger1 = 1
+x = .95
+
+[State 0, VelAdd]
+type = VelSet
+trigger1 = animelem = 5
+x = -3
 
 [State 0, ChangeState]
 type = ChangeState
@@ -473,7 +516,7 @@ physics = N
 [State 0, PosSet]
 type = PosSet
 triggerall = pos y > 0
-trigger1 = Map(Flight)>0
+trigger1 = Map(Flight)>0 || statetype != A
 y = 0
 
 ;---------------------------------------------------------------------------

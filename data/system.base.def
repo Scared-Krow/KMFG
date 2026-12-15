@@ -659,6 +659,8 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 	; 1 to allow cursor to skip over empty boxes (lookup for first valid slot)
 	searchemptyboxesup = 0
 	searchemptyboxesdown = 0
+	; 1 to allow character selection queuing in coop modes, useful for screenpacks without multiple portraits
+	coopqueue = 0
 
 	cell.size = 27, 27
 	; In Mugen spacing accepts only x value which is used for both coordinates
@@ -716,6 +718,22 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 	;cell.<col>-<row>.projection = orthographic
 	;cell.<col>-<row>.focallength = 2048
 	;cell.<col>-<row>.skip = 0
+
+	; If defined draws a sprite or anim from the screenpack on cells using the slot parameter in select.def.
+	cell.slot.anim = -1
+	cell.slot.spr = -1, 0
+	cell.slot.offset = 0, 0
+	cell.slot.facing = 1
+	cell.slot.scale = 1.0, 1.0
+	cell.slot.xshear = 0
+	cell.slot.angle = 0
+	cell.slot.xangle = 0
+	cell.slot.yangle = 0
+	cell.slot.projection = orthographic
+	cell.slot.focallength = 2048
+	cell.slot.layerno = 0
+	cell.slot.window = 
+	cell.slot.localcoord = 320, 240
 
 	; All cursor parameters can be specified for player 1-8.
 	; p3-p8 assignments defaults to p1 and p2 values, if not specified
@@ -891,6 +909,38 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 	p1.face.random.window = 
 	p1.face.random.localcoord = 320, 240
 
+	; If defined draws a sprite or anim from the screenpack on chars using the slot parameter in select.def.
+	p1.face.slot.anim = -1
+	p1.face.slot.spr = -1, 1
+	p1.face.slot.offset = 0, 0
+	p1.face.slot.facing = 1
+	p1.face.slot.scale = 1.0, 1.0
+	p1.face.slot.xshear = 0
+	p1.face.slot.angle = 0
+	p1.face.slot.xangle = 0
+	p1.face.slot.yangle = 0
+	p1.face.slot.projection = orthographic
+	p1.face.slot.focallength = 2048
+	p1.face.slot.layerno = 0
+	p1.face.slot.window = 
+	p1.face.slot.localcoord = 320, 240
+
+	; If defined draws a sprite or anim from the screenpack during char assets boot loading
+	p1.face.loading.anim = -1
+	p1.face.loading.spr = -1, 1
+	p1.face.loading.offset = 0, 0
+	p1.face.loading.facing = 1
+	p1.face.loading.scale = 1.0, 1.0
+	p1.face.loading.xshear = 0
+	p1.face.loading.angle = 0
+	p1.face.loading.xangle = 0
+	p1.face.loading.yangle = 0
+	p1.face.loading.projection = orthographic
+	p1.face.loading.focallength = 2048
+	p1.face.loading.layerno = 0
+	p1.face.loading.window = 
+	p1.face.loading.localcoord = 320, 240
+
 	p1.face.velocity = 0, 0
 	p1.face.maxdist = 0, 0
 	p1.face.accel = 0, 0
@@ -965,6 +1015,36 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 	p1.face2.random.window = 
 	p1.face2.random.localcoord = 320, 240
 
+	p1.face2.slot.anim = -1
+	p1.face2.slot.spr = -1, 1
+	p1.face2.slot.offset = 0, 0
+	p1.face2.slot.facing = 1
+	p1.face2.slot.scale = 1.0, 1.0
+	p1.face2.slot.xshear = 0
+	p1.face2.slot.angle = 0
+	p1.face2.slot.xangle = 0
+	p1.face2.slot.yangle = 0
+	p1.face2.slot.projection = orthographic
+	p1.face2.slot.focallength = 2048
+	p1.face2.slot.layerno = 0
+	p1.face2.slot.window = 
+	p1.face2.slot.localcoord = 320, 240
+
+	p1.face2.loading.anim = -1
+	p1.face2.loading.spr = -1, 1
+	p1.face2.loading.offset = 0, 0
+	p1.face2.loading.facing = 1
+	p1.face2.loading.scale = 1.0, 1.0
+	p1.face2.loading.xshear = 0
+	p1.face2.loading.angle = 0
+	p1.face2.loading.xangle = 0
+	p1.face2.loading.yangle = 0
+	p1.face2.loading.projection = orthographic
+	p1.face2.loading.focallength = 2048
+	p1.face2.loading.layerno = 0
+	p1.face2.loading.window = 
+	p1.face2.loading.localcoord = 320, 240
+
 	p1.face2.velocity = 0, 0
 	p1.face2.maxdist = 0, 0
 	p1.face2.accel = 0, 0
@@ -991,7 +1071,7 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 	p1.name.num = 4
 	p1.name.spacing = 0, 14
 
-	p1.name.random.text = RANDOM
+	p1.name.random.text = Random
 
 	; Sound triggered when swapping slots (see slot feature in select.def)
 	p1.swap.snd = -1, 0
@@ -1434,6 +1514,36 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 	p2.face.random.window = 
 	p2.face.random.localcoord = 320, 240
 
+	p2.face.slot.anim = -1
+	p2.face.slot.spr = -1, 1
+	p2.face.slot.offset = 0, 0
+	p2.face.slot.facing = 1
+	p2.face.slot.scale = 1.0, 1.0
+	p2.face.slot.xshear = 0
+	p2.face.slot.angle = 0
+	p2.face.slot.xangle = 0
+	p2.face.slot.yangle = 0
+	p2.face.slot.projection = orthographic
+	p2.face.slot.focallength = 2048
+	p2.face.slot.layerno = 0
+	p2.face.slot.window = 
+	p2.face.slot.localcoord = 320, 240
+
+	p2.face.loading.anim = -1
+	p2.face.loading.spr = -1, 1
+	p2.face.loading.offset = 0, 0
+	p2.face.loading.facing = 1
+	p2.face.loading.scale = 1.0, 1.0
+	p2.face.loading.xshear = 0
+	p2.face.loading.angle = 0
+	p2.face.loading.xangle = 0
+	p2.face.loading.yangle = 0
+	p2.face.loading.projection = orthographic
+	p2.face.loading.focallength = 2048
+	p2.face.loading.layerno = 0
+	p2.face.loading.window = 
+	p2.face.loading.localcoord = 320, 240
+
 	p2.face.velocity = 0, 0
 	p2.face.maxdist = 0, 0
 	p2.face.accel = 0, 0
@@ -1499,6 +1609,36 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 	p2.face2.random.layerno = 0
 	p2.face2.random.window = 
 	p2.face2.random.localcoord = 320, 240
+
+	p2.face2.slot.anim = -1
+	p2.face2.slot.spr = -1, 1
+	p2.face2.slot.offset = 0, 0
+	p2.face2.slot.facing = 1
+	p2.face2.slot.scale = 1.0, 1.0
+	p2.face2.slot.xshear = 0
+	p2.face2.slot.angle = 0
+	p2.face2.slot.xangle = 0
+	p2.face2.slot.yangle = 0
+	p2.face2.slot.projection = orthographic
+	p2.face2.slot.focallength = 2048
+	p2.face2.slot.layerno = 0
+	p2.face2.slot.window = 
+	p2.face2.slot.localcoord = 320, 240
+
+	p2.face2.loading.anim = -1
+	p2.face2.loading.spr = -1, 1
+	p2.face2.loading.offset = 0, 0
+	p2.face2.loading.facing = 1
+	p2.face2.loading.scale = 1.0, 1.0
+	p2.face2.loading.xshear = 0
+	p2.face2.loading.angle = 0
+	p2.face2.loading.xangle = 0
+	p2.face2.loading.yangle = 0
+	p2.face2.loading.projection = orthographic
+	p2.face2.loading.focallength = 2048
+	p2.face2.loading.layerno = 0
+	p2.face2.loading.window = 
+	p2.face2.loading.localcoord = 320, 240
 
 	p2.face2.velocity = 0, 0
 	p2.face2.maxdist = 0, 0
@@ -1927,6 +2067,21 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 	stage.portrait.random.window = 
 	stage.portrait.random.localcoord = 320, 240
 
+	stage.portrait.loading.anim = -1
+	stage.portrait.loading.spr = -1, 0
+	stage.portrait.loading.offset = 0, 0
+	stage.portrait.loading.facing = 1
+	stage.portrait.loading.scale = 1.0, 1.0
+	stage.portrait.loading.xshear = 0
+	stage.portrait.loading.angle = 0
+	stage.portrait.loading.xangle = 0
+	stage.portrait.loading.yangle = 0
+	stage.portrait.loading.projection = orthographic
+	stage.portrait.loading.focallength = 2048
+	stage.portrait.loading.layerno = 0
+	stage.portrait.loading.window = 
+	stage.portrait.loading.localcoord = 320, 240
+
 	done.key = a, b, c, x, y, z, s
 
 	cancel.key = m
@@ -1946,6 +2101,21 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 	portrait.layerno = 0
 	portrait.window = 
 	portrait.localcoord = 320, 240
+
+	portrait.loading.anim = -1
+	portrait.loading.spr = -1, 0
+	portrait.loading.offset = 0, 0
+	portrait.loading.facing = 1
+	portrait.loading.scale = 1.0, 1.0
+	portrait.loading.xshear = 0
+	portrait.loading.angle = 0
+	portrait.loading.xangle = 0
+	portrait.loading.yangle = 0
+	portrait.loading.projection = orthographic
+	portrait.loading.focallength = 2048
+	portrait.loading.layerno = 0
+	portrait.loading.window = 
+	portrait.loading.localcoord = 320, 240
 
 	title.font = -1, 0, 0, 255, 255, 255, 255, -1
 	title.offset = 159, 19
@@ -2125,6 +2295,22 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 	p5.done.draworder = 1
 	p7.done.draworder = 0
 
+	; If defined draws a sprite or anim from the screenpack during char assets boot loading
+	p1.loading.anim = -1
+	p1.loading.spr = -1, 1
+	p1.loading.offset = 0, 0
+	p1.loading.facing = 1
+	p1.loading.scale = 1.0, 1.0
+	p1.loading.xshear = 0
+	p1.loading.angle = 0
+	p1.loading.xangle = 0
+	p1.loading.yangle = 0
+	p1.loading.projection = orthographic
+	p1.loading.focallength = 2048
+	p1.loading.layerno = 0
+	p1.loading.window = 
+	p1.loading.localcoord = 320, 240
+
 	p1.key = 
 
 	p1.velocity = 0, 0
@@ -2179,6 +2365,21 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 	p3.face2.done.draworder = 2
 	p5.face2.done.draworder = 1
 	p7.face2.done.draworder = 0
+
+	p1.face2.loading.anim = -1
+	p1.face2.loading.spr = -1, 1
+	p1.face2.loading.offset = 0, 0
+	p1.face2.loading.facing = 1
+	p1.face2.loading.scale = 1.0, 1.0
+	p1.face2.loading.xshear = 0
+	p1.face2.loading.angle = 0
+	p1.face2.loading.xangle = 0
+	p1.face2.loading.yangle = 0
+	p1.face2.loading.projection = orthographic
+	p1.face2.loading.focallength = 2048
+	p1.face2.loading.layerno = 0
+	p1.face2.loading.window = 
+	p1.face2.loading.localcoord = 320, 240
 
 	p1.face2.velocity = 0, 0
 	p1.face2.maxdist = 0, 0
@@ -2321,6 +2522,21 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 	p6.done.draworder = 1
 	p8.done.draworder = 0
 
+	p2.loading.anim = -1
+	p2.loading.spr = -1, 1
+	p2.loading.offset = 0, 0
+	p2.loading.facing = 1
+	p2.loading.scale = 1.0, 1.0
+	p2.loading.xshear = 0
+	p2.loading.angle = 0
+	p2.loading.xangle = 0
+	p2.loading.yangle = 0
+	p2.loading.projection = orthographic
+	p2.loading.focallength = 2048
+	p2.loading.layerno = 0
+	p2.loading.window = 
+	p2.loading.localcoord = 320, 240
+
 	p2.key = 
 
 	p2.velocity = 0, 0
@@ -2373,6 +2589,21 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 	p4.face2.done.draworder = 2
 	p6.face2.done.draworder = 1
 	p8.face2.done.draworder = 0
+
+	p2.face2.loading.anim = -1
+	p2.face2.loading.spr = -1, 1
+	p2.face2.loading.offset = 0, 0
+	p2.face2.loading.facing = 1
+	p2.face2.loading.scale = 1.0, 1.0
+	p2.face2.loading.xshear = 0
+	p2.face2.loading.angle = 0
+	p2.face2.loading.xangle = 0
+	p2.face2.loading.yangle = 0
+	p2.face2.loading.projection = orthographic
+	p2.face2.loading.focallength = 2048
+	p2.face2.loading.layerno = 0
+	p2.face2.loading.window = 
+	p2.face2.loading.localcoord = 320, 240
 
 	p2.face2.velocity = 0, 0
 	p2.face2.maxdist = 0, 0
@@ -2542,6 +2773,21 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 	stage.portrait.bg.layerno = 0
 	stage.portrait.bg.window = 
 	stage.portrait.bg.localcoord = 320, 240
+
+	stage.portrait.loading.anim = -1
+	stage.portrait.loading.spr = -1, 0
+	stage.portrait.loading.offset = 0, 0
+	stage.portrait.loading.facing = 1
+	stage.portrait.loading.scale = 1.0, 1.0
+	stage.portrait.loading.xshear = 0
+	stage.portrait.loading.angle = 0
+	stage.portrait.loading.xangle = 0
+	stage.portrait.loading.yangle = 0
+	stage.portrait.loading.projection = orthographic
+	stage.portrait.loading.focallength = 2048
+	stage.portrait.loading.layerno = 0
+	stage.portrait.loading.window = 
+	stage.portrait.loading.localcoord = 320, 240
 
 	; Sound triggered when particular stage is selected (data read from
 	; attachedchar SND file associated with stage)
@@ -2727,7 +2973,7 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 	no.active.window = 
 	no.active.localcoord = 320, 240
 
-	; If set to 0, stops all player sounds and prevents new ones from starting.
+	; If set to 0, stops all player sounds, prevents new ones, and mutes stage video audio.
 	sounds.enabled = 0
 	; Enables legacy (Mugen) bare bones continue screen functionality.
 	legacymode.enabled = 1
@@ -2829,7 +3075,7 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 
 [Victory Screen]
 	enabled = 0
-	; If set to 0, stops all player sounds and prevents new ones from starting.
+	; If set to 0, stops all player sounds, prevents new ones, and mutes stage video audio.
 	sounds.enabled = 0
 	; Enables victory screen for CPU-controlled team side.
 	cpu.enabled = 1
@@ -3087,6 +3333,7 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 
 [Win Screen]
 	enabled = 1
+	; If set to 0, stops all player sounds, prevents new ones, and mutes stage video audio.
 	sounds.enabled = 0
 
 	fadein.time = 32
@@ -3160,6 +3407,7 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 
 [Survival Results Screen]
 	enabled = 1
+	; If set to 0, stops all player sounds, prevents new ones, and mutes stage video audio.
 	sounds.enabled = 0
 
 	roundstowin = 5
@@ -3219,6 +3467,7 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 
 [Time Attack Results Screen]
 	enabled = 1
+	; If set to 0, stops all player sounds, prevents new ones, and mutes stage video audio.
 	sounds.enabled = 0
 
 	fadein.time = 32
@@ -3682,17 +3931,16 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 	menu.itemname.menuengine.vsscreenloading = VS Screen Loading
 	menu.itemname.menuengine.turnsloading = Turns Loading
 	menu.itemname.menuengine.spacer1 = -
-	menu.itemname.menuengine.helpermax = HelperMax
-	menu.itemname.menuengine.projectilemax = ProjectileMax
-	menu.itemname.menuengine.explodmax = ExplodMax
-	menu.itemname.menuengine.afterimagemax = AfterImageMax
-	menu.itemname.menuengine.palettemax = PaletteMax
-	menu.itemname.menuengine.textmax = TextMax
-	menu.itemname.menuengine.spacer2 = -
 	menu.itemname.menuengine.back = Back
 
+	menu.itemname.menunetplay = Netplay Settings
+	menu.itemname.menunetplay.portchange = Port Change
+	menu.itemname.menunetplay.netcode = Netcode
+	menu.itemname.menunetplay.framedelay = Rollback Frame Delay
+	menu.itemname.menunetplay.spacer1 = -
+	menu.itemname.menunetplay.back = Back
+
 	menu.itemname.spacer1 = -
-	menu.itemname.portchange = Port Change
 	menu.itemname.default = Default Values
 	menu.itemname.spacer2 = -
 	menu.itemname.savereturn = Save and Return
@@ -3713,6 +3961,10 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 	menu.valuename.normal = Normal
 	menu.valuename.slow = Slow %i
 	menu.valuename.fast = Fast %i
+	menu.valuename.bilinear = Bilinear
+	menu.valuename.nearest = Nearest
+	menu.valuename.rollbacknetcode = Rollback
+	menu.valuename.delaynetcode = Delay-based
 
 	cursor.move.snd = 100, 0
 	cursor.done.snd = 100, 1
@@ -4018,12 +4270,12 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 	keymenu.itemname.down = Down
 	keymenu.itemname.left = Left
 	keymenu.itemname.right = Right
-	keymenu.itemname.x = Hit
-	keymenu.itemname.a = Kick
-	keymenu.itemname.y = Beat
-	keymenu.itemname.b = Stab
-	keymenu.itemname.c = Karma
-	keymenu.itemname.z = Mob
+	keymenu.itemname.a = A
+	keymenu.itemname.b = B
+	keymenu.itemname.c = C
+	keymenu.itemname.x = X
+	keymenu.itemname.y = Y
+	keymenu.itemname.z = Z
 	keymenu.itemname.start = Start
 	keymenu.itemname.d = D
 	keymenu.itemname.w = W

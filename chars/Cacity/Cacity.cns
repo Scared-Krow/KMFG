@@ -53,20 +53,20 @@ air.gethit.airrecover.down = 1.5
 airjump.num = 0     
 airjump.height = 100  
 yaccel = .45        
-stand.friction = .875
+stand.friction = .85
 crouch.friction = .85
-stand.friction.threshold = 2          
+stand.friction.threshold = .05
 crouch.friction.threshold = .05      
-air.gethit.groundlevel = 0           
-air.gethit.groundrecover.ground.threshold = 0 
-air.gethit.groundrecover.groundlevel = 20
-air.gethit.airrecover.threshold = -1  
+air.gethit.groundlevel = 10          
+air.gethit.groundrecover.ground.threshold = -10
+air.gethit.groundrecover.groundlevel = -10
+air.gethit.airrecover.threshold = -10
 air.gethit.airrecover.yaccel = .35    
 air.gethit.trip.groundlevel = 15      
 down.bounce.offset = 0, 20            
 down.bounce.yaccel = .3           
-down.bounce.groundlevel = 12         
-down.friction.threshold = .05    
+down.bounce.groundlevel = 15         
+down.friction.threshold = .05      
 
 [Quotes]
 victory1 = "You must defeat Tu Shou to stand a chance."
@@ -132,7 +132,7 @@ ctrl = 1
 [State 100, 1]
 type = VelSet
 trigger1 = 1
-x = const(velocity.run.fwd.x)*cond(Map(BUCKX2)>0,1.25,1)
+x = const(velocity.run.fwd.x)
 
 [State 100, 2] ;Prevent run from canceling into walk
 type = AssertSpecial
@@ -147,7 +147,7 @@ flag = NoAutoTurn
 [State 100, 4]
 type = ChangeState
 trigger1 = command != "holdfwd"
-value = 101
+value = 0
 
 [State 100, 4]
 type = ChangeState

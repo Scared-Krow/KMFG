@@ -1,26 +1,13 @@
 {
-  "playtime": 20877.17,
+  "playtime": 0,
   "modes": {
     "training": {
       "playtime": 0,
       "clear": 0
     },
-    "netplayversus": {
-      "playtime": 20877.17,
-      "clear": 55,
-      "clearcount": {
-        "issbrokie": 4,
-        "nuuma": 6,
-        "daki": 2,
-        "couch": 17,
-        "kallous": 2,
-        "semtexxx": 3,
-        "calder": 5,
-        "ruzlxn": 5,
-        "cacity": 4,
-        "shteppi": 5,
-        "jen": 2
-      }
+    "trials": {
+      "playtime": 0,
+      "clear": 0
     },
     "versus": {
       "playtime": 0,

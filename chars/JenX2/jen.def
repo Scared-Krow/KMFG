@@ -27,6 +27,7 @@ anim    = jen.air           ;Animation
 sound   = jen.snd           ;Sound
 ai      = jen.ai            ;AI hints data (not used)
 movelist = movelist.dat     ;Ikemen feature: Movelist
+trials = trials.dat
 
 ; Maps character selection buttons to palette numbers.
 [Palette Keymap]
