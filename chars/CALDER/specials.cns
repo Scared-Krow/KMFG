@@ -346,6 +346,13 @@ velset = cond((p2dist x > 80)&&prevstateno=500,vel x*.6,3),0
 ctrl = 0
 sprPriority = -6
 
+[State -2, DoingIt]
+type = mapset
+trigger1 = 1
+value = 1
+map = "DoingStuff"
+persistent = 0
+
 [State 3000, StayOnTarget]
 triggerall = time = [0,10]
 type = ScreenBound
@@ -589,6 +596,13 @@ anim = 1250
 velset = vel x * .2 + 4.5,0
 ctrl = 0
 sprPriority = -6
+
+[State -2, DoingIt]
+type = mapset
+trigger1 = 1
+value = 1
+map = "DoingStuff"
+persistent = 0
 
 [State 3000, StayOnTarget]
 triggerall = time = [0,10]

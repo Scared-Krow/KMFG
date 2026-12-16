@@ -338,7 +338,9 @@ trigger3 = var(1)
 [State -1, 214D]
 type = ChangeState
 value = 1200
-triggerall = command = "236D" && (helper(500),stateno != [1200,1299] && (helper(500),stateno != 599))
+triggerall = helper(500),Map(DoingStuff)=0
+triggerall = command = "236D"
+triggerall = (helper(500),stateno != 599)
 triggerall = statetype != A
 trigger1 = ctrl
 trigger2 = helper(500), movecontact
@@ -348,10 +350,12 @@ trigger3 = var(1)
 [State -1, 214D]
 type = ChangeState
 value = 1250
-triggerall = command = "214D" && (helper(500),stateno != [1200,1299] && (helper(500),stateno != 599))
+triggerall = helper(500),Map(DoingStuff)=0
+triggerall = command = "214D"
+triggerall =  (helper(500),stateno != 599)
 triggerall = statetype != A
 trigger1 = ctrl
-trigger2 = helper(500), movecontact 
+trigger2 = helper(500), movecontact
 trigger3 = var(1)
 ;---------------------------------------------------------------------------
 ;[2]8B

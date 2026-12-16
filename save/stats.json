@@ -12,6 +12,16 @@
     "versus": {
       "playtime": 0,
       "clear": 0
+    },
+    "netplayversus": {
+      "playtime": 0,
+      "clear": 7,
+      "clearcount": {
+        "kallous": 4,
+        "shteppi": 1,
+        "jen": 1,
+        "daki": 1
+      }
     }
   }
 }
