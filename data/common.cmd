@@ -551,15 +551,15 @@ command = B, D, $B,  y
 
 [Command]
 name = "421D"
-command = B, D, $B,  b
+command = B, ~D, $B,  b
 
 [Command]
 name = "426A"
-command = ~B, D, F,  x
+command = ~B, ~D, F,  x
 
 [Command]
 name = "426B"
-command = ~B, D, F, a
+command = ~B, ~D, F, a
 
 [Command]
 name = "426C"
@@ -571,47 +571,43 @@ command = ~B, D, F,  b
 
 [Command]
 name = "624A"
-command = ~F, D, B,  x
-time = 18
+command = F, $D, $B,  x
 
 [Command]
 name = "624B"
-command = ~F, D, B, a
-time = 18
+command = F, $D, $B, a
 
 [Command]
 name = "624C"
-command = ~F, D, B,  y
-time = 18
+command = F, $D, $B,  y
 
 [Command]
 name = "624D"
-command = ~F, D, B,  b
-time = 18
+command = F, $D, $B,  b
 
 [Command]
 name = "22A"    
 command = ~D, D, x
 time = 12
-buffer.shared = 0
+steptime = 5
 
 [Command]
 name = "22B"    
 command = ~D, D, a
 time = 12
-buffer.shared = 0
+steptime = 5
 
 [Command]
 name = "22C"    
 command = ~D, D, y
 time = 12
-buffer.shared = 0
+steptime = 5
 
 [Command]
 name = "22D"    
 command = ~D, D, b
 time = 12
-buffer.shared = 0
+steptime = 5
 
 [Command]
 name = "46A"    

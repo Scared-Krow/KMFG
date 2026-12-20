@@ -15,12 +15,13 @@
     },
     "netplayversus": {
       "playtime": 0,
-      "clear": 7,
+      "clear": 23,
       "clearcount": {
-        "kallous": 4,
+        "kallous": 10,
         "shteppi": 1,
-        "jen": 1,
-        "daki": 1
+        "jen": 8,
+        "daki": 3,
+        "nuuma": 1
       }
     }
   }
