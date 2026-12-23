@@ -1,0 +1,14 @@
+{
+  "chars": {
+    "chars/jenx2/jen.def": {
+      "speedrun": [],
+      "trials": {
+        "Optimized 5B Start": {
+          "besttime": 174,
+          "cleared": true
+        }
+      }
+    }
+  },
+  "version": 1
+}

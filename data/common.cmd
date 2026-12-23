@@ -424,6 +424,8 @@ steptime = 7
 [Command]
 name = "214A"
 command = ~D, B, UB,  x
+time = 10
+steptime = 5
 
 [Command]
 name = "214B"
@@ -432,6 +434,8 @@ steptime = 7
 [Command]
 name = "214B"
 command = ~D, B, UB,  a
+time = 10
+steptime = 5
 
 [Command]
 name = "214C"
@@ -440,6 +444,8 @@ steptime = 7
 [Command]
 name = "214C"
 command = ~D, B, UB,  y
+time = 10
+steptime = 5
 
 [Command]
 name = "214D"
@@ -448,6 +454,8 @@ steptime = 7
 [Command]
 name = "214D"
 command = ~D, B, UB,  b
+time = 10
+steptime = 5
 
 [Command]
 name = "236A"
@@ -456,6 +464,8 @@ steptime = 7
 [Command]
 name = "236A"
 command = ~D, F, UF,  x
+time = 10
+steptime = 5
 
 [Command]
 name = "236B"
@@ -464,6 +474,8 @@ steptime = 7
 [Command]
 name = "236B"
 command = ~D, F, UF,  a
+time = 10
+steptime = 5
 
 [Command]
 name = "236C"
@@ -472,6 +484,8 @@ steptime = 7
 [Command]
 name = "236C"
 command = ~D, F, UF,  y
+time = 10
+steptime = 5
 
 [Command]
 name = "236D"
@@ -480,6 +494,8 @@ steptime = 7
 [Command]
 name = "236D"
 command = ~D, F, UF,  b
+time = 10
+steptime = 5
 
 [Command]
 name = "623A"
@@ -569,21 +585,26 @@ command = ~B, D, F,  y
 name = "426D"
 command = ~B, D, F,  b
 
+
 [Command]
 name = "624A"
 command = F, $D, $B,  x
+steptime = 7
 
 [Command]
 name = "624B"
 command = F, $D, $B, a
+steptime = 7
 
 [Command]
 name = "624C"
 command = F, $D, $B,  y
+steptime = 7
 
 [Command]
 name = "624D"
 command = F, $D, $B,  b
+steptime = 7
 
 [Command]
 name = "22A"    

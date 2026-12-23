@@ -67,22 +67,161 @@ trialstep.5.glyphs = _DSF^B
 trialstep.5.stateno = 1021
 
 
-[TrialDef, Retribution Combo]
-trial.difficulty = Intermediate
-trial.textbox = After whiff punishing an attack, the first\nspecial move to hit in the ensuing combo will have a\nunique effect.
-trial.dummymode = stand
-trial.guardmode = none
-trial.dummybuttonjam = C
-trial.dummybuttondelay = 90
+[TrialDef, Optimized 5B Start]
+trial.difficulty = Expert
+trial.textbox = Optimal BnB
 
-trialstep.1.text = 5C (Far)
-trialstep.1.glyphs = ^C
-trialstep.1.stateno = 225
+trialstep.1.text = 5B
+trialstep.1.glyphs = ^B
+trialstep.1.stateno = 210
 
-trialstep.2.text = Water's Edge (214B)
-trialstep.2.glyphs = _QDB^B
-trialstep.2.stateno = 1015
+trialstep.2.text = 5C
+trialstep.2.glyphs = ^C
+trialstep.2.stateno = 230
 
-trialstep.3.text = Territory Lord (623B)
-trialstep.3.glyphs = _DSF^B
-trialstep.3.stateno = 1021
+trialstep.3.text = 2D
+trialstep.3.glyphs = _D^D
+trialstep.3.stateno = 440
+
+trialstep.4.text = 2D>2D
+trialstep.4.glyphs = _D^D
+trialstep.4.stateno = 441
+
+trialstep.5.text = Jump
+trialstep.5.glyphs = _U
+trialstep.5.stateno = 40 | 60
+trialstep.5.hitcount = 0
+
+trialstep.6.text = j236D
+trialstep.6.glyphs = _QCF^D
+trialstep.6.stateno = 1010
+trialstep.6.ishelper = true
+
+trialstep.7.text = Jump
+trialstep.7.glyphs = _U
+trialstep.7.stateno = 40 | 60
+trialstep.7.hitcount = 0
+
+trialstep.8.text = Air Dash
+trialstep.8.glyphs = _F_F
+trialstep.8.stateno = 160
+trialstep.8.hitcount = 0
+
+trialstep.9.text = jD
+trialstep.9.glyphs = ^D
+trialstep.9.stateno = 640
+
+trialstep.10.text = 214B
+trialstep.10.glyphs = _QCB^B
+trialstep.10.stateno = 1200
+trialstep.10.hitcount = 0
+
+trialstep.11.text = 214B > A
+trialstep.11.glyphs = ^A
+trialstep.11.stateno = 1203
+
+trialstep.12.text = Dash
+trialstep.12.glyphs = _F_F
+trialstep.12.stateno = 100
+trialstep.12.hitcount = 0
+
+trialstep.13.text = 5C
+trialstep.13.glyphs = ^C
+trialstep.13.stateno = 230
+
+trialstep.14.text = 236D
+trialstep.14.glyphs = _QCF^D
+trialstep.14.stateno = 1002
+trialstep.14.ishelper = true
+
+trialstep.15.text = Run
+trialstep.15.glyphs = _F_F
+trialstep.15.stateno = 100
+trialstep.15.hitcount = 0
+
+trialstep.16.text = 5C
+trialstep.16.glyphs = ^C
+trialstep.16.stateno = 230
+
+trialstep.17.text = Jump
+trialstep.17.glyphs = _U
+trialstep.17.stateno = 40 | 60
+trialstep.17.hitcount = 0
+
+trialstep.18.text = jB
+trialstep.18.glyphs = ^B
+trialstep.18.stateno = 610
+
+trialstep.19.text = Air Dash
+trialstep.19.glyphs = _F_F
+trialstep.19.stateno = 160
+trialstep.19.hitcount = 0
+
+trialstep.20.text = jB
+trialstep.20.glyphs = ^B
+trialstep.20.stateno = 610
+
+trialstep.21.text = jD
+trialstep.21.glyphs = ^D
+trialstep.21.stateno = 640
+
+trialstep.22.text = 214B
+trialstep.22.glyphs = _QCB^B
+trialstep.22.stateno = 1200
+trialstep.22.hitcount = 0
+
+trialstep.23.text = 214B > A
+trialstep.23.glyphs = ^A
+trialstep.23.stateno = 1203
+
+trialstep.24.text = Dash
+trialstep.24.glyphs = _F_F
+trialstep.24.stateno = 100
+trialstep.24.hitcount = 0
+
+trialstep.25.text = 5B
+trialstep.25.glyphs = ^B
+trialstep.25.stateno = 210
+
+trialstep.26.text = 2C
+trialstep.26.glyphs = _D^C
+trialstep.26.stateno = 430
+
+trialstep.27.text = Jump
+trialstep.27.glyphs = _U
+trialstep.27.stateno = 40 | 60
+trialstep.27.hitcount = 0
+
+trialstep.28.text = jB
+trialstep.28.glyphs = ^B
+trialstep.28.stateno = 610
+
+trialstep.29.text = jC
+trialstep.29.glyphs = ^C
+trialstep.29.stateno = 630
+
+trialstep.30.text = Double Jump
+trialstep.30.glyphs = _U
+trialstep.30.stateno = 45
+trialstep.30.hitcount = 0
+
+trialstep.31.text = jB
+trialstep.31.glyphs = ^B
+trialstep.31.stateno = 610
+
+trialstep.32.text = jD
+trialstep.32.glyphs = ^D
+trialstep.32.stateno = 640
+
+trialstep.33.text = 214B
+trialstep.33.glyphs = _QCB^B
+trialstep.33.stateno = 1200
+trialstep.33.hitcount = 0
+
+trialstep.34.text = 214B > A
+trialstep.34.glyphs = ^A
+trialstep.34.stateno = 1203
+
+trialstep.35.text = 632146C
+trialstep.35.glyphs = _HCB_F^C
+trialstep.35.stateno = 3000

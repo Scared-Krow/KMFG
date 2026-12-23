@@ -27,6 +27,7 @@ anim    = issbrokie.air           ;Animation
 sound   = issbrokie.snd           ;Sound
 ai      = issbrokie.ai            ;AI hints data (not used)
 movelist = movelist.dat     ;Ikemen feature: Movelist
+trials = trials.dat
 
 ; Maps character selection buttons to palette numbers.
 [Palette Keymap]
